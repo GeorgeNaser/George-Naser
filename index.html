@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <meta name="description" content="George Naser — Musician, Audio Engineer and Audio Developer.">
+  <meta name="description" content="George Naser — Musician, Audio Engineer and Audio Developer. Virtual instruments, OUD LAB for Decent Sampler, music videos and gallery.">
+  <meta property="og:title" content="George Naser — Musician · Audio Engineer · Audio Developer">
+  <meta property="og:description" content="Personal portfolio of George Naser — Musician, Audio Engineer & Audio Developer. Explore OUD LAB, virtual instruments, videos and gallery.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <title>George Naser — Musician · Audio Engineer · Audio Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,167 +17,360 @@
   <script defer src="js/site.js"></script>
 </head>
 <body>
-  <div class="page-glow glow-a"></div><div class="page-glow glow-b"></div>
+  <div class="page-glow glow-a" aria-hidden="true"></div>
+  <div class="page-glow glow-b" aria-hidden="true"></div>
+  <div class="page-glow glow-c" aria-hidden="true"></div>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="George Naser home">
       <span>GEORGE NASER</span>
     </a>
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#fields" data-i18n="navFields">Fields</a>
-      <a href="#projects" data-i18n="navProjects">Projects</a>
+      <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+      <a href="#videos" data-i18n="navVideos">Videos</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
       <a href="#connect" data-i18n="navConnect">Connect</a>
     </nav>
     <div class="header-tools">
-      <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">DE</button>
+      <button class="language-button" id="languageToggle" type="button" aria-label="Switch to German">DE</button>
       <button class="menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero section-shell" id="home">
-      <div class="hero-photo-wrap">
-        <img class="hero-photo" src="Assets/Images/GN_1.JPG" alt="George Naser">
+      <div class="hero-photo-wrap" data-tilt-3d data-tilt-max="7">
+        <img class="hero-photo" src="Assets/Images/GN_1.JPG" alt="George Naser" referrerpolicy="no-referrer">
         <div class="hero-photo-shade"></div>
-        <div class="hero-photo-label"><span class="live-dot"></span><span data-i18n="photoCaption">MUSIC · SOUND · TECHNOLOGY</span></div>
+        <div class="hero-photo-label">
+          <span data-i18n="photoCaption">Music · Sound · Technology</span>
+        </div>
       </div>
+
       <div class="hero-content">
-        <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">MUSICIAN · AUDIO ENGINEER · AUDIO DEVELOPER</span></p>
+        <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">Musician · Audio Engineer · Audio Developer</span></p>
         <div class="hero-title-row">
-          <h1><span data-i18n="heroTitleA">Music...</span><br><em data-i18n="heroTitleB">Sound...</em><br><span data-i18n="heroTitleC">Technology...</span></h1>
+          <h1>
+            <span data-i18n="heroTitleA">Music...</span><br>
+            <em data-i18n="heroTitleB">Sound...</em><br>
+            <span data-i18n="heroTitleC">Technology...</span>
+          </h1>
           <div class="hero-emblem" aria-label="GN Creative Universe emblem">
-            <img src="Assets/Images/Logo1.png" alt="GN Creative Universe logo">
+            <img src="Assets/Images/Logo1.png" alt="GN Creative Universe logo" referrerpolicy="no-referrer">
           </div>
         </div>
         <p class="hero-lead" data-i18n="heroLead">A creative practice shaped by musical expression, audio engineering and the development of tools and instruments for sound.</p>
-        <div class="hero-tags">
-          <span data-i18n="tagMusic">MUSIC</span><span data-i18n="tagEngineering">AUDIO ENGINEERING</span><span data-i18n="tagDevelopment">AUDIO DEVELOPMENT</span>
+        <div class="hero-meta-strip">
+          <span data-i18n="tagMusic">Music</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span data-i18n="tagEngineering">Audio Engineering</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span data-i18n="tagDevelopment">Audio Development</span>
         </div>
-        <a class="quiet-link" href="#about"><span data-i18n="discover">Discover more</span><b>↓</b></a>
+        <div class="hero-actions">
+          <a class="quiet-link" href="#about">
+            <span data-i18n="discover">Discover more</span>
+            <b aria-hidden="true">↓</b>
+          </a>
+        </div>
       </div>
-      <div class="hero-index">GN <span>—</span> 01</div>
+      <div class="hero-index" aria-hidden="true">GN <span>—</span> 01</div>
     </section>
 
+    <!-- STATEMENT -->
     <div class="statement-band">
       <div class="section-shell statement-inner">
-        <span class="statement-mark">“</span>
+        <span class="statement-mark" aria-hidden="true">“</span>
         <p data-i18n="statement">A musician’s ear. An engineer’s mind. A curiosity for what sound can become.</p>
-        <span class="statement-line"></span>
+        <span class="statement-line" aria-hidden="true"></span>
       </div>
     </div>
 
+    <!-- 01 / 05 ABOUT -->
     <section class="section-shell section-block" id="about">
-      <div class="section-top"><p class="eyebrow"><span></span><span data-i18n="aboutEyebrow">ABOUT</span></p><span class="section-number">01 / 04</span></div>
+      <div class="section-top">
+        <p class="eyebrow"><span></span><span data-i18n="aboutEyebrow">About</span></p>
+        <span class="section-number">01 / 05</span>
+      </div>
       <div class="about-layout">
-        <div class="about-image-frame">
-          <img src="Assets/Images/GN_2.JPG" alt="George Naser — portrait">
+        <div class="about-image-frame" data-tilt-3d data-tilt-max="7">
+          <img src="Assets/Images/GN_2.JPG" alt="George Naser portrait" referrerpolicy="no-referrer">
           <span class="image-corner">GN.</span>
         </div>
         <div class="about-text">
           <h2 data-i18n="aboutTitle">A musician’s ear.<br><em>An engineer’s mind.</em></h2>
           <p data-i18n="aboutCopy">I am George Naser — a musician with a passion for audio engineering, music production and the technology that opens new creative possibilities. My work moves between musical expression, sound production and the development of audio tools and virtual instruments.</p>
-          <div class="qualification"><span class="qualification-symbol">✳</span><div><strong data-i18n="qualificationTitle">Audio Engineering &amp; Music Production</strong><small data-i18n="qualificationSub">Diploma · HOFA College</small></div></div>
+          <div class="qualification">
+            <span class="qualification-symbol" aria-hidden="true">✳</span>
+            <div>
+              <strong data-i18n="qualificationTitle">Audio Engineering &amp; Music Production</strong>
+              <small data-i18n="qualificationSub">Diploma · HOFA College</small>
+            </div>
+          </div>
           <p class="about-footnote" data-i18n="aboutFootnote">This is my personal space for music, sound and the projects I create.</p>
         </div>
       </div>
     </section>
 
+    <!-- 02 / 05 FIELDS -->
     <section class="section-shell section-block fields-section" id="fields">
-      <div class="section-top"><p class="eyebrow"><span></span><span data-i18n="fieldsEyebrow">FIELDS</span></p><span class="section-number">02 / 04</span></div>
-      <div class="section-heading-row"><h2 data-i18n="fieldsTitle">Three fields.<br><em>One creative direction.</em></h2><p data-i18n="fieldsIntro">Different disciplines, connected by one focus: creating, understanding and shaping sound.</p></div>
+      <div class="section-top">
+        <p class="eyebrow"><span></span><span data-i18n="fieldsEyebrow">Fields</span></p>
+        <span class="section-number">02 / 05</span>
+      </div>
+      <div class="section-heading-row">
+        <h2 data-i18n="fieldsTitle">Three fields.<br><em>One creative direction.</em></h2>
+        <p data-i18n="fieldsIntro">Different disciplines, connected by one focus: creating, understanding and shaping sound.</p>
+      </div>
       <div class="field-grid">
-        <article class="field-card field-music">
-          <span class="field-number">01</span><div class="field-icon">♫</div>
+        <a class="field-card field-music" href="#gallery" data-tilt-3d data-tilt-max="9">
+          <span class="field-number">01</span>
+          <div class="field-icon" aria-hidden="true">♫</div>
           <h3 data-i18n="musicTitle">Music</h3>
           <p data-i18n="musicCopy">Performance, musical expression, composition, arrangement and production.</p>
-          <span class="field-rule"></span><span class="field-caption" data-i18n="musicCaption">PERFORMANCE · PRODUCTION</span>
-        </article>
-        <article class="field-card field-engineering">
-          <span class="field-number">02</span><div class="field-icon">◉</div>
+          <span class="field-rule"></span>
+          <div class="field-footer-row">
+            <span class="field-caption" data-i18n="musicCaption">Performance · Production</span>
+            <span class="field-jump" data-i18n="fieldJumpGallery">Gallery →</span>
+          </div>
+        </a>
+
+        <a class="field-card field-engineering" href="#connect" data-tilt-3d data-tilt-max="9">
+          <span class="field-number">02</span>
+          <div class="field-icon" aria-hidden="true">◉</div>
           <h3 data-i18n="engineeringTitle">Audio Engineering</h3>
           <p data-i18n="engineeringCopy">Recording, editing, mixing and mastering — with attention to detail, balance and sonic character.</p>
-          <span class="field-rule"></span><span class="field-caption" data-i18n="engineeringCaption">RECORDING · MIXING · MASTERING</span>
-        </article>
-        <article class="field-card field-development">
-          <span class="field-number">03</span><div class="field-icon">⌁</div>
+          <span class="field-rule"></span>
+          <div class="field-footer-row">
+            <span class="field-caption" data-i18n="engineeringCaption">Recording · Mixing · Mastering</span>
+            <span class="field-jump" data-i18n="fieldJumpConnect">Collaborate →</span>
+          </div>
+        </a>
+
+        <a class="field-card field-development" href="#downloads" data-tilt-3d data-tilt-max="9">
+          <span class="field-number">03</span>
+          <div class="field-icon" aria-hidden="true">⌁</div>
           <h3 data-i18n="developmentTitle">Audio Development</h3>
           <p data-i18n="developmentCopy">Audio plugins, equalizers, virtual instruments and sample-based tools for musical creativity.</p>
-          <span class="field-rule"></span><span class="field-caption" data-i18n="developmentCaption">PLUGINS · INSTRUMENTS · TOOLS</span>
-        </article>
+          <span class="field-rule"></span>
+          <div class="field-footer-row">
+            <span class="field-caption" data-i18n="developmentCaption">Plugins · Instruments · Tools</span>
+            <span class="field-jump" data-i18n="fieldJumpDownloads">Downloads →</span>
+          </div>
+        </a>
       </div>
     </section>
 
-    <section class="video-section" id="videos">
+    <!-- 03 / 05 UNIFIED INSTRUMENTS, DOWNLOADS & VIDEO SHOWCASE -->
+    <section class="downloads-section" id="downloads">
       <div class="section-shell section-block">
-        <div class="section-top"><p class="eyebrow"><span></span><span data-i18n="videoEyebrow">WATCH &amp; EXPLORE</span></p><span class="section-number">SELECTED VIDEOS</span></div>
-        <div class="section-heading-row video-heading"><h2 data-i18n="videoTitle">From music<br><em>to technology.</em></h2><a class="channel-link" href="https://www.youtube.com/@george-naser" target="_blank" rel="noopener">YouTube channel <span>↗</span></a></div>
-        <p class="video-intro" data-i18n="videoIntro">A selection of videos on oriental music theory, notation software and virtual instrument development.</p>
-        <div class="video-grid" id="videoGrid">
-          <article class="video-card" data-video="rZHk0r6HKi8" data-category="music">
-            <button class="video-thumb" type="button" aria-label="Play Oriental Scales with Sibelius"><img src="https://i.ytimg.com/vi/rZHk0r6HKi8/hqdefault.jpg" alt="Oriental Scales with Sibelius thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catNotation">MUSIC &amp; NOTATION</span><h3>Oriental Scales with Sibelius</h3><p data-i18n="videoSibelius">Exploring oriental scales using Sibelius notation software.</p><a href="https://youtu.be/rZHk0r6HKi8" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
-          <article class="video-card" data-video="ILwxU1z6X1I" data-category="music">
-            <button class="video-thumb" type="button" aria-label="Play Oriental Scales with Finale"><img src="https://i.ytimg.com/vi/ILwxU1z6X1I/hqdefault.jpg" alt="Oriental Scales with Finale thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catNotation">MUSIC &amp; NOTATION</span><h3>Oriental Scales with Finale</h3><p data-i18n="videoFinale">A practical look at oriental scales in Finale.</p><a href="https://youtu.be/ILwxU1z6X1I" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
-          <article class="video-card" data-video="MHMLAtHx6h4" data-category="music">
-            <button class="video-thumb" type="button" aria-label="Play Oriental Scales with MuseScore"><img src="https://i.ytimg.com/vi/MHMLAtHx6h4/hqdefault.jpg" alt="Oriental Scales with MuseScore thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catNotation">MUSIC &amp; NOTATION</span><h3>Oriental Scales with MuseScore</h3><p data-i18n="videoMuse">Discovering oriental scales in MuseScore.</p><a href="https://youtu.be/MHMLAtHx6h4" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
-          <article class="video-card" data-video="h12jV1Litac" data-category="music">
-            <button class="video-thumb" type="button" aria-label="Play Oriental Scales with Dorico"><img src="https://i.ytimg.com/vi/h12jV1Litac/hqdefault.jpg" alt="Oriental Scales with Dorico thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catNotation">MUSIC &amp; NOTATION</span><h3>Oriental Scales with Dorico</h3><p data-i18n="videoDorico">Working with oriental scales in Dorico notation software.</p><a href="https://youtu.be/h12jV1Litac" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
-          <article class="video-card" data-video="82JLxwQ9PPc" data-category="development">
-            <button class="video-thumb" type="button" aria-label="Play Introducing SOUL"><img src="https://i.ytimg.com/vi/82JLxwQ9PPc/hqdefault.jpg" alt="Introducing SOUL Kontakt instrument thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catDevelopment">VIRTUAL INSTRUMENTS</span><h3>Introducing SOUL — My Custom Instrument for Kontakt</h3><p data-i18n="videoSoul">An introduction to a custom virtual instrument developed for Kontakt.</p><a href="https://youtu.be/82JLxwQ9PPc" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
-          <article class="video-card" data-video="Tm3valzhS4o" data-category="development">
-            <button class="video-thumb" type="button" aria-label="Play Oud Lab"><img src="https://i.ytimg.com/vi/Tm3valzhS4o/hqdefault.jpg" alt="Oud Lab virtual instrument thumbnail"><span class="play-button">▶</span><span class="video-duration-label">WATCH VIDEO</span></button>
-            <div class="video-info"><span class="video-category" data-i18n="catDevelopment">VIRTUAL INSTRUMENTS</span><h3>Oud Lab</h3><p data-i18n="videoOud">A look into the Oud Lab virtual instrument project.</p><a href="https://youtu.be/Tm3valzhS4o" target="_blank" rel="noopener" data-i18n="watchYoutube">Watch on YouTube ↗</a></div>
-          </article>
+        <div class="section-top">
+          <p class="eyebrow"><span></span><span data-i18n="downloadsEyebrow">Instruments &amp; Downloads</span></p>
+          <span class="section-number">03 / 05</span>
+        </div>
+
+        <div class="downloads-header-grid">
+          <div class="downloads-heading-copy">
+            <h2 data-i18n="downloadsTitle">Crafted instruments.<br><em>Ready to play.</em></h2>
+            <p data-i18n="downloadsIntro">From music to technology — experience custom virtual instruments in 3D, watch the official video demonstration, and download directly via GitHub Releases.</p>
+          </div>
+          <div class="gn-crest-wrap" aria-label="George Naser GN Production emblem">
+            <div class="gn-crest-3d" data-tilt-3d data-tilt-max="16">
+              <img src="Assets/Images/Logo2.png" alt="George Naser GN Production crest" referrerpolicy="no-referrer">
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Flagship Instrument + 3D Orbiting Emblem + Video Stage -->
+        <div class="instrument-catalog" id="instrumentCatalog"></div>
+
+        <!-- Integrated YouTube Cinema Library (2-Column Wide 3D Cards) -->
+        <div class="video-hub-subblock" id="videos">
+          <div class="video-hub-header">
+            <div>
+              <p class="eyebrow"><span></span><span data-i18n="videoEyebrow">Watch &amp; Explore</span></p>
+              <h3 class="subblock-title" data-i18n="videoTitle">From music <em>to technology.</em></h3>
+              <p class="video-intro" data-i18n="videoIntro">Explore virtual instrument previews, oriental music theory and notation tutorials in wide cinema cards.</p>
+            </div>
+            <div class="video-channel-group">
+              <span class="video-channel-meta" data-i18n="videoChannelMeta">Music · Audio Engineering · Developer</span>
+              <a class="channel-link" href="https://www.youtube.com/@george-naser" target="_blank" rel="noopener">
+                <span data-i18n="youtubeChannel">YouTube Channel</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="videoFilterBar" role="tablist" aria-label="Filter videos by category"></div>
+          <div class="video-grid-wide" id="videoGrid"></div>
         </div>
       </div>
     </section>
 
+    <!-- 04 / 05 PROJECTS (SOUL & SOUND LAB — NO OUD LAB REPETITION) -->
     <section class="section-shell section-block projects-section" id="projects">
-      <div class="section-top"><p class="eyebrow"><span></span><span data-i18n="projectsEyebrow">PROJECTS</span></p><span class="section-number">03 / 04</span></div>
-      <div class="section-heading-row"><h2 data-i18n="projectsTitle">Ideas shaped<br><em>into sound</em></h2><p data-i18n="projectsIntro">A growing collection of musical, technical and creative work — shared as each project is ready.</p></div>
-      <div class="project-feature">
-        <img src="Assets/Images/GN_4.JPG" alt="Creative work by George Naser">
-        <div class="project-feature-copy"><span class="project-kicker" data-i18n="projectKicker">VIRTUAL INSTRUMENT DEVELOPMENT</span><h3>Oud Lab</h3><p data-i18n="projectOudCopy">Exploring the sound and expressive possibilities of the oud through sampling, instrument design and Kontakt development.</p><a href="https://youtu.be/Tm3valzhS4o" target="_blank" rel="noopener" class="quiet-link"><span data-i18n="seeProject">Explore the project</span><b>↗</b></a></div>
+      <div class="section-top">
+        <p class="eyebrow"><span></span><span data-i18n="projectsEyebrow">Projects</span></p>
+        <span class="section-number">04 / 05</span>
       </div>
-      <div class="project-feature soul-feature">
-        <img src="Assets/Images/GN_5.JPG" alt="SOUL virtual instrument project visual">
+      <div class="section-heading-row">
+        <h2 data-i18n="projectsTitle">Ideas shaped<br><em>into sound</em></h2>
+        <p data-i18n="projectsIntro">A growing collection of musical, technical and creative work — shared as each project is ready.</p>
+      </div>
+
+      <div class="project-feature">
+        <div class="project-media" data-tilt-3d data-tilt-max="7">
+          <img src="Assets/Images/GN_5.JPG" alt="SOUL virtual instrument project visual" referrerpolicy="no-referrer">
+        </div>
         <div class="project-feature-copy">
-          <span class="project-kicker" data-i18n="projectKicker2">KONTAKT INSTRUMENT</span>
+          <span class="project-kicker" data-i18n="projectKicker2">Kontakt Instrument</span>
           <h3>SOUL</h3>
-          <p data-i18n="projectSoulCopy">A custom instrument concept created for expressive musical exploration.</p>
-          <a href="https://youtu.be/82JLxwQ9PPc" target="_blank" rel="noopener" class="quiet-link"><span data-i18n="seeSoul">Discover SOUL</span><b>↗</b></a>
+          <p data-i18n="projectSoulCopy">A custom instrument concept created for expressive musical exploration and nuanced acoustic phrasing inside Kontakt.</p>
+          <div class="project-links-row">
+            <button type="button" class="quiet-link quiet-link-btn" data-open-video="82JLxwQ9PPc">
+              <span data-i18n="seeSoul">Discover SOUL</span>
+              <b aria-hidden="true">▶</b>
+            </button>
+            <a href="https://youtu.be/82JLxwQ9PPc" target="_blank" rel="noopener" class="text-action-btn">
+              <span data-i18n="watchYoutube">YouTube ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-feature soul-feature">
+        <div class="project-media" data-tilt-3d data-tilt-max="7">
+          <img src="Assets/Images/GN_4.JPG" alt="George Naser — Sound Lab & Upcoming Audio Tools" referrerpolicy="no-referrer">
+        </div>
+        <div class="project-feature-copy">
+          <span class="project-kicker" data-i18n="projectLabKicker">Next in Development</span>
+          <h3 data-i18n="projectLabTitle">Sound Lab &amp; Audio Tools</h3>
+          <p data-i18n="projectLabCopy">Ongoing research in acoustic sampling, custom equalizers and expressive virtual tools — new instruments will join the Downloads hub upon release.</p>
+          <div class="project-links-row">
+            <a href="#connect" class="quiet-link">
+              <span data-i18n="projectLabCta">Stay in touch</span>
+              <b aria-hidden="true">→</b>
+            </a>
+            <a href="https://github.com/GeorgeNaser" target="_blank" rel="noopener" class="text-action-btn">
+              <span>GitHub ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 05 / 05 VISUAL GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-shell section-block">
+        <div class="section-top">
+          <p class="eyebrow"><span></span><span data-i18n="galleryEyebrow">Visual Archive</span></p>
+          <span class="section-number">05 / 05</span>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 data-i18n="galleryTitle">Moments on stage<br><em>and in sound.</em></h2>
+          <p data-i18n="galleryIntro">A curated gallery of live concerts, portraits and acoustic instruments — organized into collections ready to grow with future audio engineering and studio work.</p>
+        </div>
+
+        <div class="filter-bar" id="galleryFilterBar" role="tablist" aria-label="Filter gallery photos"></div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
     <section class="connect-section" id="connect">
       <div class="section-shell section-block">
-        <div class="section-top"><p class="eyebrow"><span></span><span data-i18n="connectEyebrow">CONNECT</span></p><span class="section-number">04 / 04</span></div>
-        <div class="connect-layout"><h2 data-i18n="connectTitle">Get<br><em>connected</em></h2><div><p data-i18n="connectCopy">For conversations, collaborations or simply to connect around music, audio and creative technology.</p><a class="email-link" id="emailLink" href="mailto:george-naser@outlook.at">george-naser@outlook.at <span>↗</span></a>
-          <a class="social-link instagram-link" href="https://www.instagram.com/georgemnaser?mdxt=MTl4bWxjeWNpdzdibg==" target="_blank" rel="noopener" aria-label="Visit George Naser on Instagram">
-            <span class="instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></span>
-            <span>Instagram</span><span class="social-arrow">↗</span>
-          </a>
-          <p class="email-note" data-i18n="emailNote">Select the email address to write to me, or visit my Instagram profile.</p></div></div>
+        <div class="section-top">
+          <p class="eyebrow"><span></span><span data-i18n="connectEyebrow">Connect</span></p>
+          <span class="section-number">GN · CONTACT</span>
+        </div>
+        <div class="connect-layout">
+          <h2 data-i18n="connectTitle">Get<br><em>connected</em></h2>
+          <div>
+            <p data-i18n="connectCopy">For conversations, collaborations or simply to connect around music, audio and creative technology.</p>
+            <a class="email-link" id="emailLink" href="mailto:george-naser@outlook.at">george-naser@outlook.at <span>↗</span></a>
+            <div class="connect-socials">
+              <a class="social-link instagram-link" href="https://www.instagram.com/georgemnaser?mdxt=MTl4bWxjeWNpdzdibg==" target="_blank" rel="noopener" aria-label="Visit George Naser on Instagram">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="img"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg>
+                </span>
+                <span>Instagram</span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://github.com/GeorgeNaser" target="_blank" rel="noopener" aria-label="Visit George Naser on GitHub">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="img"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+                </span>
+                <span>GitHub</span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://www.youtube.com/@george-naser" target="_blank" rel="noopener" aria-label="Visit George Naser on YouTube">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="img"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21.6 7.8a2.7 2.7 0 0 0-1.9-1.9C18 5.4 12 5.4 12 5.4s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 9.5 2 12 2 12s0 2.5.4 4.2a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.2.4-4.2s0-2.5-.4-4.2Z"/><polygon fill="currentColor" points="10,9.2 15.2,12 10,14.8"/></svg>
+                </span>
+                <span>YouTube</span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="email-note" data-i18n="emailNote">Select the email address to write to me, or connect on Instagram, GitHub and YouTube.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="section-shell footer-inner"><a class="footer-brand" href="#home">GN<span>.</span> GEORGE NASER</a><span data-i18n="footerText">MUSIC · AUDIO ENGINEERING · AUDIO DEVELOPMENT</span><span>© <span id="year"></span></span></div></footer>
 
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <a class="footer-brand" href="#home">GN<span>.</span> GEORGE NASER</a>
+      <span data-i18n="footerText">Music · Audio Engineering · Audio Development</span>
+      <span>© <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <!-- CINEMA VIDEO MODAL -->
   <div class="video-modal" id="videoModal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="YouTube video player">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close video">×</button>
+      <div class="modal-topbar">
+        <div class="modal-title-group">
+          <span class="modal-kicker" id="modalCategory">Virtual Instruments</span>
+          <h3 class="modal-title" id="modalTitle">OUD LAB</h3>
+        </div>
+        <div class="modal-controls">
+          <button class="modal-nav-btn" id="modalPrev" type="button" aria-label="Previous video">←</button>
+          <button class="modal-nav-btn" id="modalNext" type="button" aria-label="Next video">→</button>
+          <a class="modal-yt-link" id="modalYtLink" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Close video">×</button>
+        </div>
+      </div>
       <div class="modal-player" id="modalPlayer"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY & COVER LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightboxCounter">01 / 08</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="lightbox-category" id="lightboxCategory">Stage &amp; Live</span>
+        </div>
+        <button class="modal-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">←</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImage" src="" alt="" referrerpolicy="no-referrer">
+          <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next image">→</button>
+      </div>
     </div>
   </div>
 </body>
