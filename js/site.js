@@ -326,6 +326,17 @@ window.SITE_DATA = {
       }
     },
     {
+      "src": "Assets/Images/GN_6.jpg",
+      "category": "portraits",
+      "layout": "normal",
+      "aspect": "auto",
+      "focus": "center",
+      "title": {
+        "en": "Portrait",
+        "de": "Portraitfoto"
+      }
+    },
+    {
       "src": "Assets/Images/GN_Garden.jpg",
       "category": "portraits",
       "layout": "normal",
@@ -790,7 +801,7 @@ window.SITE_DATA = {
       const targetAttrs = isExternal ? ' target="_blank" rel="noopener"' : "";
 
       return `
-        <a class="field-card ${escapeHtml(styleClass)} ${hasBg ? "has-bg-image" : ""}" href="${escapeHtml(safeHref)}"${targetAttrs} data-tilt-3d data-tilt-max="9" data-field-bg="${escapeHtml(bgUrl)}">
+        <a class="field-card ${escapeHtml(styleClass)} ${hasBg ? "has-bg-image" : ""}" href="${escapeHtml(safeHref)}"${targetAttrs} data-tilt-3d data-tilt-max="9" data-field-bg="${escapeHtml(bgUrl)}" data-field-focus="${escapeHtml(field.bgFocus || "center")}">
           <span class="field-number">${escapeHtml(num)}</span>
           <div class="field-icon" aria-hidden="true">${escapeHtml(field.icon || "◉")}</div>
           <h3>${escapeHtml(localized(field.title))}</h3>
@@ -807,11 +818,17 @@ window.SITE_DATA = {
     container.querySelectorAll(".field-card").forEach((card) => {
       if (!(card instanceof HTMLElement)) return;
       const bg = card.dataset.fieldBg;
+      const focus = card.dataset.fieldFocus || "center";
       if (bg) {
         const cleanBg = bg.replace(/"/g, '\\"');
         card.style.backgroundColor = "#0b1421";
-        card.style.backgroundPosition = "center";
-        card.style.backgroundSize = "cover";
+        card.style.backgroundPosition =
+          focus === "top"
+            ? "center top"
+            : focus === "bottom"
+              ? "center bottom"
+              : "center center";
+        card.style.backgroundSize = focus === "contain" ? "contain" : "cover";
         card.style.backgroundRepeat = "no-repeat";
         card.style.backgroundImage = `linear-gradient(180deg, rgba(7, 13, 22, 0.34) 0%, rgba(7, 13, 22, 0.86) 100%), url("${cleanBg}")`;
       }
@@ -1200,10 +1217,19 @@ window.SITE_DATA = {
         `;
       }
 
+      const focusStyle =
+        project.imageFocus === "top"
+          ? ' style="object-position:center top;"'
+          : project.imageFocus === "bottom"
+            ? ' style="object-position:center bottom;"'
+            : project.imageFocus === "contain"
+              ? ' style="object-fit:contain;background:#0a121f;padding:12px;"'
+              : "";
+
       return `
         <div class="project-feature ${index > 0 ? "soul-feature" : ""}">
           <div class="project-media" data-tilt-3d data-tilt-max="7">
-            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.imageAlt || localized(project.title))}" referrerpolicy="no-referrer">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.imageAlt || localized(project.title))}"${focusStyle} referrerpolicy="no-referrer">
           </div>
           <div class="project-feature-copy">
             <span class="project-kicker">${escapeHtml(localized(project.kicker))}</span>
@@ -1232,7 +1258,31 @@ window.SITE_DATA = {
     return t("galAll");
   }
 
+  function ensureDynamicLayoutStyles() {
+    if (document.getElementById("gn-dynamic-layout-style")) return;
+    const style = document.createElement("style");
+    style.id = "gn-dynamic-layout-style";
+    style.textContent = [
+      ".gallery-grid { align-items: stretch; }",
+      ".gallery-item { height: 100%; }",
+      ".gallery-item.is-feature { grid-column: span 8; aspect-ratio: 16 / 9; }",
+      ".gallery-item.is-full { grid-column: span 12; aspect-ratio: 21 / 9; }",
+      ".gallery-item.aspect-16-9 { aspect-ratio: 16 / 9; }",
+      ".gallery-item.aspect-4-3 { aspect-ratio: 4 / 3; }",
+      ".gallery-item.aspect-1-1 { aspect-ratio: 1 / 1; }",
+      ".gallery-item.aspect-4-5 { aspect-ratio: 4 / 5; }",
+      ".gallery-item.focus-top img { object-position: center top; }",
+      ".gallery-item.focus-bottom img { object-position: center bottom; }",
+      ".gallery-item.focus-contain { background: radial-gradient(circle at 50% 45%, #1d324b 0%, #0a121f 76%); }",
+      ".gallery-item.focus-contain img { object-fit: contain; padding: 14px; }",
+      "@media (max-width: 960px) { .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; } }",
+      "@media (max-width: 640px) { .gallery-item, .gallery-item.is-wide, .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; aspect-ratio: 4 / 3; } }"
+    ].join("\n");
+    document.head.appendChild(style);
+  }
+
   function renderGallery() {
+    ensureDynamicLayoutStyles();
     const filterBarEl = document.getElementById("galleryFilterBar");
     const gridEl = document.getElementById("galleryGrid");
     if (!filterBarEl || !gridEl) return;
@@ -1279,18 +1329,32 @@ window.SITE_DATA = {
     gridEl.innerHTML = filtered
       .map((item, idx) => {
         const classes = ["gallery-item"];
-        if (activeGalleryFilter === "all" && item.layout === "wide") {
-          classes.push("is-wide");
+        if (activeGalleryFilter === "all") {
+          if (item.layout === "wide") classes.push("is-wide");
+          else if (item.layout === "feature") classes.push("is-feature");
+          else if (item.layout === "full") classes.push("is-full");
+        } else if (item.layout === "full") {
+          classes.push("is-full");
         }
+
+        if (item.aspect === "16/9") classes.push("aspect-16-9");
+        else if (item.aspect === "4/3") classes.push("aspect-4-3");
+        else if (item.aspect === "1/1") classes.push("aspect-1-1");
+        else if (item.aspect === "4/5") classes.push("aspect-4-5");
+
+        if (item.focus === "top") classes.push("focus-top");
+        else if (item.focus === "bottom") classes.push("focus-bottom");
+        else if (item.focus === "contain") classes.push("focus-contain");
+
         const catLabel = getGalleryCategoryLabel(item.category);
         const caption = localized(item.title);
         const src = resolveAssetSrc(item.src);
         return `
-          <button type="button" class="${classes.join(" ")}" data-gallery-idx="${idx}" data-tilt-3d data-tilt-max="7" aria-label="View ${escapeHtml(caption)}">
-            <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" loading="lazy" referrerpolicy="no-referrer">
+          <button type="button" class="${classes.join(" ")}" data-gallery-idx="${idx}" data-tilt-3d data-tilt-max="7" aria-label="View ${escapeHtml(caption || catLabel)}">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(caption || catLabel)}" loading="lazy" referrerpolicy="no-referrer">
             <span class="gallery-scrim">
               <span class="gallery-item-cat">${escapeHtml(catLabel)}</span>
-              <span class="gallery-item-title">${escapeHtml(caption)}</span>
+              ${caption ? `<span class="gallery-item-title">${escapeHtml(caption)}</span>` : ""}
             </span>
           </button>
         `;
@@ -1303,7 +1367,7 @@ window.SITE_DATA = {
         const itemsForModal = filtered.map((item) => ({
           src: resolveAssetSrc(item.src),
           categoryLabel: getGalleryCategoryLabel(item.category),
-          caption: localized(item.title)
+          caption: localized(item.title) || getGalleryCategoryLabel(item.category)
         }));
         openLightbox(itemsForModal, idx);
       });
