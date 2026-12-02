@@ -308,15 +308,6 @@ window.SITE_DATA = {
   ],
   "gallery": [
     {
-      "src": "Assets/Images/GN_Stage4.jpg",
-      "category": "stage",
-      "layout": "normal",
-      "title": {
-        "en": "New Gallery Photo",
-        "de": "Neues Galerie-Foto"
-      }
-    },
-    {
       "src": "Assets/Images/GN_Stage.jpg",
       "category": "stage",
       "layout": "wide",
