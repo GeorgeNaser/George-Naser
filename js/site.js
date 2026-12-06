@@ -157,7 +157,7 @@ window.SITE_DATA = {
   ],
   "videos": [
     {
-      "id": "X_Ar_lS7XSM",
+      "id": "iDVgs7kdmW0",
       "category": "development",
       "title": "GN-EQUALIZER",
       "description": {
