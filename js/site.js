@@ -1,6 +1,6 @@
 /* ============================================================================
    George Naser — Bilingual Portfolio & Modular 3D Showcase System (EN / DE)
-   Generated via Portfolio Studio on 2026-12-02
+   Generated via Portfolio Studio on 2026-12-06
    Replace js/site.js in your GitHub repository (master branch) to publish.
    ============================================================================ */
 
@@ -156,6 +156,15 @@ window.SITE_DATA = {
     }
   ],
   "videos": [
+    {
+      "id": "X_Ar_lS7XSM",
+      "category": "development",
+      "title": "GN-EQUALIZER",
+      "description": {
+        "en": "GN Equalizer is a professional audio plugin for mixing and mastering, featuring 7-band parametric EQ, Dynamic EQ, external sidechain, and Mid/Side processing. Includes dual 4096-point FFT analyzers and 42 factory presets. Free for personal and commercial use.",
+        "de": "GN Equalizer ist ein professionelles Audio-Plugin für Mixing und Mastering mit 7-Band-Parametrik-EQ, Dynamic EQ, externem Sidechain und Mid/Side-Bearbeitung. Enthält zwei 4096-Punkt-FFT-Analysatoren und 42 Werks-Presets. Kostenlos für private und kommerzielle Nutzung."
+      }
+    },
     {
       "id": "Yp6yDDVnxNw",
       "category": "development",
