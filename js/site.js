@@ -1,6 +1,6 @@
 /* ============================================================================
    George Naser — Bilingual Portfolio & Modular 3D Showcase System (EN / DE)
-   Generated via Portfolio Studio on 2026-12-06
+   Generated via Portfolio Studio on 2026-12-09
    Replace js/site.js in your GitHub repository (master branch) to publish.
    ============================================================================ */
 
@@ -89,6 +89,85 @@ window.SITE_DATA = {
   ],
   "instruments": [
     {
+      "id": "gn-equalizer",
+      "version": "v1.0.0",
+      "releaseLabel": "Official Release",
+      "title": "GN-EQUALIZER",
+      "coverImage": "Assets/Images/GN_Equalizer.jpg",
+      "coverAlt": "GN-EQUALIZER Virtual Instrument User Interface",
+      "videoId": "iDVgs7kdmW0",
+      "videoTitle": "Official Video Walkthrough",
+      "videoDescription": {
+        "en": "introducing  GN EQUALIZER, a professional audio equalizer developed by GN PRODUCTION STUDIO.\n",
+        "de": "Wir stellen vor:  GN EQUALIZER, ein professioneller Audio-Equalizer, der von GN PRODUCTION STUDIO entwickelt wurde."
+      },
+      "directZipUrl": "https://github.com/GeorgeNaser/GN-EQ/releases/download/v1.0.0/GN-Equalizer_macOS-Universal.dmg",
+      "releaseUrl": "https://github.com/GeorgeNaser/GN-EQ",
+      "repoUrl": "https://github.com/GeorgeNaser/GN-EQ",
+      "zipSize": "macOS 29.1 MB · Windows 5.96 · Linux 18.1",
+      "downloads": [
+        {
+          "label": "macOS",
+          "size": "29.1 MB ",
+          "format": "DMG",
+          "url": "https://github.com/GeorgeNaser/GN-EQ/releases/download/v1.0.0/GN-Equalizer_macOS-Universal.dmg"
+        },
+        {
+          "label": "Windows",
+          "size": "5.96",
+          "format": "exe",
+          "url": "https://github.com/GeorgeNaser/GN-EQ/releases/download/v1.0.0/GN-Equalizer-Windows-Setup.exe"
+        },
+        {
+          "label": "Linux",
+          "size": "18.1",
+          "format": "tar",
+          "url": "https://github.com/GeorgeNaser/GN-EQ/releases/download/v1.0.0/GN-Equalizer-Linux-x64.tar"
+        }
+      ],
+      "customSpecs": [],
+      "format": "Standalone · AU · VST3",
+      "compatibility": "macOS · Windows · Linux",
+      "licenseShort": {
+        "en": "Free Personal & Commercial",
+        "de": "Kostenlos Privat & Kommerziell"
+      },
+      "description": {
+        "en": "A Precision Equalization Tool for Mixing, Mastering & Professional Audio Production.",
+        "de": "Ein Präzisions-Equalizer-Tool für Mixing, Mastering und professionelle Audioproduktion."
+      },
+      "features": {
+        "en": [
+          "Professionally crafted audio engine",
+          "Custom-designed interface"
+        ],
+        "de": [
+          "Professionell entwickelte Audio-Engine",
+          "Eigendesignte Oberfläche"
+        ]
+      },
+      "installSteps": {
+        "en": [
+          "Download the package for your operating system via GitHub Releases.",
+          "Extract or run the installer and move the plugin to your audio plugins folder.",
+          "Open your DAW or Standalone app and start creating."
+        ],
+        "de": [
+          "Lade das Paket für dein Betriebssystem über GitHub Releases herunter.",
+          "Entpacke oder starte den Installer und verschiebe das Plugin in deinen Audio-Plugin-Ordner.",
+          "Öffne deine DAW oder Standalone-App und lege los."
+        ]
+      },
+      "licenseNote": {
+        "en": "Free for personal and commercial music production. Redistribution or resale is not permitted.",
+        "de": "Kostenlos für private und kommerzielle Musikproduktionen. Weiterverbreitung ist nicht gestattet."
+      },
+      "hiddenFields": [
+        "installSteps",
+        "features"
+      ]
+    },
+    {
       "id": "oud-lab",
       "version": "v1.0.0",
       "releaseLabel": "Official Release",
@@ -152,7 +231,16 @@ window.SITE_DATA = {
       "licenseNote": {
         "en": "Free for personal and commercial music production. Redistribution, resale, or modification of the original samples and instrument content is not permitted without written permission.",
         "de": "Kostenlos für private und kommerzielle Musikproduktionen. Weiterverbreitung, Weiterverkauf oder Modifikation der Original-Samples ohne schriftliche Genehmigung ist nicht gestattet."
-      }
+      },
+      "downloads": [
+        {
+          "label": "Decent Sampler",
+          "size": "152 MB",
+          "format": "ZIP",
+          "url": "https://github.com/GeorgeNaser/OUD-LAB/releases/download/v1.0.0/OUD.LAB-Decent.Sampler.zip"
+        }
+      ],
+      "customSpecs": []
     }
   ],
   "videos": [
@@ -430,7 +518,23 @@ window.SITE_DATA = {
         "url": "https://www.youtube.com/@george-naser"
       }
     ]
-  }
+  },
+  "videoCategories": [
+    {
+      "key": "development",
+      "label": {
+        "en": "Virtual Instruments",
+        "de": "Virtuelle Instrumente"
+      }
+    },
+    {
+      "key": "music",
+      "label": {
+        "en": "Music & Notation",
+        "de": "Musik & Notation"
+      }
+    }
+  ]
 };
 /* SITE_DATA_END */
 
@@ -663,6 +767,45 @@ window.SITE_DATA = {
     ? SITE_DATA.instruments
     : [];
   const VIDEOS_CATALOG = Array.isArray(SITE_DATA.videos) ? SITE_DATA.videos : [];
+  function formatCategoryKeyLabel(key) {
+    return String(key || "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (ch) => ch.toUpperCase())
+      .trim();
+  }
+  const DEFAULT_VIDEO_CATEGORIES = [
+    {
+      key: "development",
+      label: { en: "Virtual Instruments", de: "Virtuelle Instrumente" }
+    },
+    {
+      key: "music",
+      label: { en: "Music & Notation", de: "Musik & Notation" }
+    }
+  ];
+  const VIDEO_CATEGORIES = (() => {
+    const base =
+      Array.isArray(SITE_DATA.videoCategories) &&
+      SITE_DATA.videoCategories.length > 0
+        ? SITE_DATA.videoCategories.map((c) => ({
+            key: String(c.key || "").trim(),
+            label: c.label || { en: formatCategoryKeyLabel(c.key), de: formatCategoryKeyLabel(c.key) }
+          }))
+        : DEFAULT_VIDEO_CATEGORIES.map((c) => ({
+            key: c.key,
+            label: { en: c.label.en, de: c.label.de }
+          }));
+    const known = new Set(base.map((c) => c.key));
+    VIDEOS_CATALOG.forEach((v) => {
+      const k = String((v && v.category) || "").trim();
+      if (k && !known.has(k)) {
+        known.add(k);
+        const pretty = formatCategoryKeyLabel(k);
+        base.push({ key: k, label: { en: pretty, de: pretty } });
+      }
+    });
+    return base;
+  })();
   const PROJECTS_CATALOG = Array.isArray(SITE_DATA.projects)
     ? SITE_DATA.projects
     : [];
@@ -849,27 +992,184 @@ window.SITE_DATA = {
   /* ============================================================================
      RENDER: 3-TIER FLAGSHIP INSTRUMENT SHOWCASE
      ============================================================================ */
+  function isInstFieldHidden(item, key) {
+    return Array.isArray(item.hiddenFields) && item.hiddenFields.includes(key);
+  }
+
+  function detectDownloadFormat(url, explicitFormat) {
+    const exp = String(explicitFormat || "").trim();
+    if (exp) return exp.toUpperCase();
+    const cleanUrl = String(url || "").split(/[?#]/)[0].toLowerCase();
+    if (/\.tar\.gz$|\.tgz$/.test(cleanUrl)) return "TAR.GZ";
+    if (/\.tar\.xz$/.test(cleanUrl)) return "TAR.XZ";
+    if (/\.tar$/.test(cleanUrl)) return "TAR";
+    if (/\.dmg$/.test(cleanUrl)) return "DMG";
+    if (/\.pkg$/.test(cleanUrl)) return "PKG";
+    if (/\.zip$/.test(cleanUrl)) return "ZIP";
+    if (/\.exe$/.test(cleanUrl)) return "EXE";
+    if (/\.msi$/.test(cleanUrl)) return "MSI";
+    if (/\.deb$/.test(cleanUrl)) return "DEB";
+    if (/\.rpm$/.test(cleanUrl)) return "RPM";
+    if (/\.appimage$/.test(cleanUrl)) return "APPIMAGE";
+    if (/\.pdf$/.test(cleanUrl)) return "PDF";
+    return "";
+  }
+
+  function getPlatformIconSvg(label, url) {
+    const probe = `${label || ""} ${url || ""}`.toLowerCase();
+    if (/\bmac\b|macos|osx|darwin|apple|\.dmg|\.pkg/.test(probe)) {
+      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.48-2.58-1.68-3.13-1.7-1.32-.14-2.6.79-3.28.79-.68 0-1.72-.77-2.83-.75-1.45.02-2.8.85-3.54 2.15-1.52 2.63-.39 6.53 1.08 8.66.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.82-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.62-2.11.83-1.21 1.17-2.39 1.19-2.45-.03-.01-2.3-.88-2.32-3.5ZM14.2 6.26c.6-.73 1-1.74.89-2.76-.86.04-1.91.58-2.52 1.3-.55.64-1.03 1.68-.9 2.67.96.07 1.93-.49 2.53-1.21Z"/></svg>';
+    }
+    if (/\bwin\b|windows|win64|win32|\.exe|\.msi/.test(probe)) {
+      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.8 4.4v7.1H3v-6Zm0 13V12.5h7.8v7.1L3 18.5Zm8.9 1.3v-7.3H21v8.6l-9.1-1.3Zm0-15.6L21 2.9v8.6h-9.1V4.2Z"/></svg>';
+    }
+    if (/linux|ubuntu|debian|fedora|arch|appimage|\.deb|\.rpm|\.tar/.test(probe)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15h4.5"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>';
+  }
+
+  function getInstrumentDownloads(item) {
+    if (Array.isArray(item.downloads) && item.downloads.length > 0) {
+      return item.downloads
+        .filter((d) => d && (String(d.url || "").trim() || String(d.size || "").trim()))
+        .map((d) => ({
+          label: String(d.label || "").trim(),
+          size: String(d.size || "").trim(),
+          format: detectDownloadFormat(d.url, d.format),
+          url: String(d.url || "").trim()
+        }));
+    }
+    const fallbackUrl = String(item.directZipUrl || "").trim();
+    const fallbackSize = String(item.zipSize || "").trim();
+    if (fallbackUrl || fallbackSize) {
+      return [
+        {
+          label: "",
+          size: fallbackSize,
+          format: detectDownloadFormat(fallbackUrl, fallbackUrl ? "" : "ZIP") || "ZIP",
+          url: fallbackUrl
+        }
+      ];
+    }
+    return [];
+  }
+
   function renderInstruments() {
+    ensureDynamicLayoutStyles();
     const container = document.getElementById("instrumentCatalog");
     if (!container) return;
 
     container.innerHTML = INSTRUMENTS_CATALOG.map((item) => {
       const isOrbit = orbitState[item.id] !== false;
-      const featuresHtml = localizedList(item.features)
-        .map((f) => `<li>${escapeHtml(f)}</li>`)
-        .join("");
-      const stepsHtml = localizedList(item.installSteps)
-        .map((s) => `<li>${formatSafeStep(s)}</li>`)
-        .join("");
       const coverSrc = resolveAssetSrc(item.coverImage);
-      const releaseLabelBtn = `${t("releasePagePrefix")} ${item.version || ""} ↗`.trim();
-      const hasVideo = Boolean(item.videoId && String(item.videoId).trim());
+      const showCover = !isInstFieldHidden(item, "coverImage") && Boolean(coverSrc);
 
-      return `
-        <article class="instrument-showcase" data-instrument-id="${escapeHtml(item.id)}">
-          <!-- TIER 1: Interactive 3D Interface & Specifications -->
-          <div class="showcase-tier-top">
-            <div class="showcase-emblem-bar">
+      const versionText = String(item.version || "").trim();
+      const releaseLabelText = String(item.releaseLabel || "").trim();
+      const formatText = String(item.format || "").trim();
+      const compatText = String(item.compatibility || "").trim();
+      const zipSizeText = String(item.zipSize || "").trim();
+      const licenseShortText = localized(item.licenseShort).trim();
+      const descText = localized(item.description).trim();
+      const featureItems = localizedList(item.features).filter((f) => String(f || "").trim());
+      const stepItems = localizedList(item.installSteps).filter((s) => String(s || "").trim());
+      const licenseNoteText = localized(item.licenseNote).trim();
+      const releaseUrl = String(item.releaseUrl || "").trim();
+      const repoUrl = String(item.repoUrl || "").trim();
+      const videoId = String(item.videoId || "").trim();
+      const videoDescText = localized(item.videoDescription).trim();
+
+      const allDownloads = getInstrumentDownloads(item);
+      const linkedDownloads = allDownloads.filter((d) => Boolean(d.url));
+      const sizedDownloads = allDownloads.filter((d) => Boolean(d.size));
+
+      const showVersion = !isInstFieldHidden(item, "version") && Boolean(versionText);
+      const showReleaseLabel = !isInstFieldHidden(item, "releaseLabel") && Boolean(releaseLabelText);
+      const showFormat = !isInstFieldHidden(item, "format") && Boolean(formatText);
+      const showCompatibility = !isInstFieldHidden(item, "compatibility") && Boolean(compatText);
+      const showZipSize =
+        !isInstFieldHidden(item, "zipSize") &&
+        (sizedDownloads.length > 0 || Boolean(zipSizeText));
+      const showLicenseShort = !isInstFieldHidden(item, "licenseShort") && Boolean(licenseShortText);
+      const showDescription = !isInstFieldHidden(item, "description") && Boolean(descText);
+      const showFeatures = !isInstFieldHidden(item, "features") && featureItems.length > 0;
+      const showDirectZip =
+        !isInstFieldHidden(item, "directZipUrl") && linkedDownloads.length > 0;
+      const showReleaseUrl = !isInstFieldHidden(item, "releaseUrl") && Boolean(releaseUrl);
+      const showRepoUrl = !isInstFieldHidden(item, "repoUrl") && Boolean(repoUrl);
+      const showVideo = !isInstFieldHidden(item, "video") && Boolean(videoId);
+      const showInstallSteps = !isInstFieldHidden(item, "installSteps") && stepItems.length > 0;
+      const showLicenseNote = !isInstFieldHidden(item, "licenseNote") && Boolean(licenseNoteText);
+
+      const metaParts = [];
+      if (showVersion) metaParts.push(versionText);
+      if (showReleaseLabel) metaParts.push(releaseLabelText);
+      if (showFormat) metaParts.push(formatText);
+      const metaLineHtml = metaParts.length
+        ? `<div class="instrument-meta-line">${metaParts
+            .map((part) => `<span>${escapeHtml(part)}</span>`)
+            .join('<span class="meta-sep" aria-hidden="true">·</span>')}</div>`
+        : "";
+
+      // Build Package Size spec display (supports single size OR multi-platform labeled sizes)
+      let packageSizeDisplay = "";
+      if (showZipSize) {
+        if (sizedDownloads.length > 1) {
+          packageSizeDisplay = sizedDownloads
+            .map((d) => (d.label ? `${d.label} ${d.size}` : d.size))
+            .join(" · ");
+        } else if (sizedDownloads.length === 1) {
+          const only = sizedDownloads[0];
+          const fmtSuffix = only.format ? ` · ${only.format}` : "";
+          packageSizeDisplay = `${only.size}${fmtSuffix}`;
+        } else if (zipSizeText) {
+          packageSizeDisplay = `${zipSizeText} · ZIP`;
+        }
+      }
+
+      const specRows = [];
+      if (showFormat) specRows.push({ dt: t("specFormat"), dd: formatText });
+      if (showCompatibility) specRows.push({ dt: t("specSystems"), dd: compatText });
+      if (showZipSize && packageSizeDisplay) {
+        specRows.push({ dt: t("specSize"), dd: packageSizeDisplay });
+      }
+      if (showLicenseShort) specRows.push({ dt: t("specLicense"), dd: licenseShortText });
+
+      if (Array.isArray(item.customSpecs)) {
+        item.customSpecs.forEach((sp) => {
+          if (!sp) return;
+          const lbl = localized(sp.label).trim();
+          const val = localized(sp.value).trim();
+          if (lbl && val) {
+            specRows.push({ dt: lbl, dd: val });
+          }
+        });
+      }
+
+      const specsClass = [
+        "instrument-specs",
+        specRows.length === 1 ? "specs-single" : "",
+        specRows.length > 1 && specRows.length % 2 === 1 ? "specs-odd" : ""
+      ]
+        .filter(Boolean)
+        .join(" ");
+      const specsHtml = specRows.length
+        ? `<dl class="${specsClass}">${specRows
+            .map(
+              (row) => `<div class="spec-row"><dt>${escapeHtml(row.dt)}</dt><dd>${escapeHtml(row.dd)}</dd></div>`
+            )
+            .join("")}</dl>`
+        : "";
+
+      const featuresHtml = showFeatures
+        ? `<ul class="feature-checklist">${featureItems
+            .map((f) => `<li>${escapeHtml(f)}</li>`)
+            .join("")}</ul>`
+        : "";
+
+      const coverHtml = showCover
+        ? `<div class="showcase-emblem-bar">
               <div class="mini-3d-stage" data-stage-id="${escapeHtml(item.id)}">
                 <div class="showcase-3d-card ${isOrbit ? "is-orbiting" : ""}" data-cover-3d="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="${escapeHtml(t("inspectCover"))} — ${escapeHtml(item.title)}">
                   <div class="showcase-3d-depth" aria-hidden="true"></div>
@@ -893,103 +1193,189 @@ window.SITE_DATA = {
                   </button>
                 </div>
               </div>
-            </div>
+            </div>`
+        : "";
 
+      const releaseLabelBtn = `${t("releasePagePrefix")}${showVersion ? ` ${versionText}` : ""} ↗`.trim();
+      const secondaryLinks = [
+        showReleaseUrl
+          ? `<a href="${escapeHtml(safeUrl(releaseUrl, false))}" target="_blank" rel="noopener">${escapeHtml(releaseLabelBtn)}</a>`
+          : "",
+        showRepoUrl
+          ? `<a href="${escapeHtml(safeUrl(repoUrl, false))}" target="_blank" rel="noopener">${escapeHtml(t("repoPage"))}</a>`
+          : ""
+      ].filter(Boolean);
+
+      const watchVideoBtn = showVideo
+        ? `<button type="button" class="btn-secondary-outline" data-open-video="${escapeHtml(videoId)}">
+            <span>▶</span>
+            <span>${escapeHtml(t("watchVideo"))}</span>
+          </button>`
+        : "";
+
+      const isMultiDownload = showDirectZip && linkedDownloads.length > 1;
+      let bridgeHtml = "";
+
+      if (isMultiDownload) {
+        const downloadArrowSvg =
+          '<svg class="dl-plat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>';
+        const platformCardsHtml = linkedDownloads
+          .map((dl, dlIdx) => {
+            const titleText = dl.label || `Download ${dlIdx + 1}`;
+            const metaBits = [];
+            if (dl.size) metaBits.push(dl.size);
+            if (dl.format) metaBits.push(dl.format);
+            const metaStr = metaBits.join(" · ");
+            return `<a class="btn-download-platform" href="${escapeHtml(safeUrl(dl.url, false))}" target="_blank" rel="noopener">
+              <span class="dl-plat-icon" aria-hidden="true">${getPlatformIconSvg(dl.label, dl.url)}</span>
+              <span class="dl-plat-copy">
+                <span class="dl-plat-title">${escapeHtml(titleText)}</span>
+                ${metaStr ? `<span class="dl-plat-meta">${escapeHtml(metaStr)}</span>` : ""}
+              </span>
+              ${downloadArrowSvg}
+            </a>`;
+          })
+          .join("");
+
+        const hasFooterRow = secondaryLinks.length > 0 || Boolean(watchVideoBtn);
+        bridgeHtml = `<div class="showcase-action-bridge bridge-multi-downloads">
+          <div class="download-platform-grid">
+            ${platformCardsHtml}
+          </div>
+          ${
+            hasFooterRow
+              ? `<div class="bridge-multi-footer">
+                  <div class="download-secondary-links">
+                    ${secondaryLinks.join("")}
+                  </div>
+                  ${watchVideoBtn ? `<div class="download-actions-primary">${watchVideoBtn}</div>` : ""}
+                </div>`
+              : ""
+          }
+        </div>`;
+      } else {
+        const singleDl = showDirectZip ? linkedDownloads[0] : null;
+        let singleBtnHtml = "";
+        if (singleDl) {
+          const isGenericLabel =
+            !singleDl.label ||
+            /^direct\s*download(\s*zip)?$/i.test(singleDl.label);
+          const btnBaseText = isGenericLabel
+            ? singleDl.format && singleDl.format !== "ZIP"
+              ? `Direct Download ${singleDl.format}`
+              : t("directDownloadZip")
+            : `Download ${singleDl.label}`;
+          const sizeSuffix =
+            showZipSize && singleDl.size ? ` · ${singleDl.size}` : "";
+          singleBtnHtml = `<a class="btn-download-zip" href="${escapeHtml(safeUrl(singleDl.url, false))}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/>
+            </svg>
+            <span>${escapeHtml(btnBaseText)}${escapeHtml(sizeSuffix)}</span>
+          </a>`;
+        }
+
+        const primaryButtons = [singleBtnHtml, watchVideoBtn].filter(Boolean);
+        const hasBridge = secondaryLinks.length > 0 || primaryButtons.length > 0;
+        const bridgeClass = [
+          "showcase-action-bridge",
+          secondaryLinks.length === 0 || primaryButtons.length === 0 ? "bridge-single" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        bridgeHtml = hasBridge
+          ? `<div class="${bridgeClass}">
+              ${
+                secondaryLinks.length > 0
+                  ? `<div class="bridge-links-col">
+                      <div class="download-secondary-links">
+                        ${secondaryLinks.join("")}
+                      </div>
+                    </div>`
+                  : ""
+              }
+              ${
+                primaryButtons.length > 0
+                  ? `<div class="download-actions-primary">
+                      ${primaryButtons.join("")}
+                    </div>`
+                  : ""
+              }
+            </div>`
+          : "";
+      }
+
+      const stepsHtml = showInstallSteps
+        ? `<ol class="install-steps">${stepItems.map((s) => `<li>${formatSafeStep(s)}</li>`).join("")}</ol>`
+        : "";
+      const licenseNoteHtml = showLicenseNote
+        ? `<p class="install-license">${escapeHtml(licenseNoteText)}</p>`
+        : "";
+      const hasInstallAccordion = showInstallSteps || showLicenseNote;
+      const installSummaryLabel =
+        showInstallSteps && showLicenseNote
+          ? t("installSummary")
+          : showInstallSteps
+            ? activeLang === "de"
+              ? "Installationsanleitung"
+              : "Installation Guide"
+            : activeLang === "de"
+              ? "Lizenzhinweise"
+              : "License Notes";
+      const buildAccordionHtml = (openByDefault) =>
+        hasInstallAccordion
+          ? `<details class="install-accordion"${openByDefault ? " open" : ""}>
+              <summary>${escapeHtml(installSummaryLabel)}</summary>
+              ${stepsHtml}
+              ${licenseNoteHtml}
+            </details>`
+          : "";
+
+      let tier3Html = "";
+      if (showVideo) {
+        tier3Html = `<div class="showcase-tier-video">
+          <button type="button" class="flagship-video-stage" data-open-video="${escapeHtml(videoId)}" data-tilt-3d data-tilt-max="6" aria-label="${escapeHtml(t("watchVideo"))} — ${escapeHtml(item.videoTitle || item.title)}">
+            <img src="https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg" alt="${escapeHtml(item.videoTitle || item.title)} video thumbnail" referrerpolicy="no-referrer">
+            <span class="video-stage-scrim" aria-hidden="true"></span>
+            <span class="play-button" aria-hidden="true">▶</span>
+            <span class="video-duration-label">${escapeHtml(t("watchVideo").toUpperCase())}</span>
+          </button>
+
+          <div class="flagship-video-copy">
+            <span class="spotlight-kicker">${escapeHtml(t("videoShowcaseTag"))}</span>
+            <h4>${escapeHtml(item.videoTitle || item.title)}</h4>
+            ${videoDescText ? `<p>${escapeHtml(videoDescText)}</p>` : ""}
+            ${buildAccordionHtml(false)}
+          </div>
+        </div>`;
+      } else if (hasInstallAccordion) {
+        tier3Html = `<div class="showcase-tier-video tier-single">
+          <div class="flagship-video-copy">
+            ${buildAccordionHtml(true)}
+          </div>
+        </div>`;
+      }
+
+      return `
+        <article class="instrument-showcase" data-instrument-id="${escapeHtml(item.id)}">
+          <!-- TIER 1: Interactive 3D Interface & Specifications -->
+          <div class="showcase-tier-top${showCover ? "" : " no-cover"}">
+            ${coverHtml}
             <div class="showcase-info-col">
-              <div class="instrument-meta-line">
-                <span>${escapeHtml(item.version)}</span>
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span>${escapeHtml(item.releaseLabel)}</span>
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span>${escapeHtml(item.format)}</span>
-              </div>
-
+              ${metaLineHtml}
               <h3>${escapeHtml(item.title)}</h3>
-              <p class="instrument-desc">${escapeHtml(localized(item.description))}</p>
-
-              <dl class="instrument-specs">
-                <div class="spec-row">
-                  <dt>${escapeHtml(t("specFormat"))}</dt>
-                  <dd>${escapeHtml(item.format)}</dd>
-                </div>
-                <div class="spec-row">
-                  <dt>${escapeHtml(t("specSystems"))}</dt>
-                  <dd>${escapeHtml(item.compatibility)}</dd>
-                </div>
-                <div class="spec-row">
-                  <dt>${escapeHtml(t("specSize"))}</dt>
-                  <dd>${escapeHtml(item.zipSize)} · ZIP</dd>
-                </div>
-                <div class="spec-row">
-                  <dt>${escapeHtml(t("specLicense"))}</dt>
-                  <dd>${escapeHtml(localized(item.licenseShort))}</dd>
-                </div>
-              </dl>
-
-              <ul class="feature-checklist">${featuresHtml}</ul>
+              ${showDescription ? `<p class="instrument-desc">${escapeHtml(descText)}</p>` : ""}
+              ${specsHtml}
+              ${featuresHtml}
             </div>
           </div>
 
           <!-- TIER 2: Hairline-Separated Shared Download & Watch Bridge -->
-          <div class="showcase-action-bridge">
-            <div class="bridge-links-col">
-              <div class="download-secondary-links">
-                ${item.releaseUrl ? `<a href="${escapeHtml(safeUrl(item.releaseUrl, false))}" target="_blank" rel="noopener">${escapeHtml(releaseLabelBtn)}</a>` : ""}
-                ${item.repoUrl ? `<a href="${escapeHtml(safeUrl(item.repoUrl, false))}" target="_blank" rel="noopener">${escapeHtml(t("repoPage"))}</a>` : ""}
-              </div>
-            </div>
+          ${bridgeHtml}
 
-            <div class="download-actions-primary">
-              <a class="btn-download-zip" href="${escapeHtml(safeUrl(item.directZipUrl, false))}" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
-                  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/>
-                </svg>
-                <span>${escapeHtml(t("directDownloadZip"))}${item.zipSize ? ` · ${escapeHtml(item.zipSize)}` : ""}</span>
-              </a>
-              ${
-                hasVideo
-                  ? `<button type="button" class="btn-secondary-outline" data-open-video="${escapeHtml(item.videoId)}">
-                      <span>▶</span>
-                      <span>${escapeHtml(t("watchVideo"))}</span>
-                    </button>`
-                  : ""
-              }
-            </div>
-          </div>
-
-          <!-- TIER 3: Large Cinematic Official Video Showcase -->
-          ${
-            hasVideo
-              ? `<div class="showcase-tier-video">
-                  <button type="button" class="flagship-video-stage" data-open-video="${escapeHtml(item.videoId)}" data-tilt-3d data-tilt-max="6" aria-label="${escapeHtml(t("watchVideo"))} — ${escapeHtml(item.videoTitle || item.title)}">
-                    <img src="https://i.ytimg.com/vi/${encodeURIComponent(item.videoId)}/hqdefault.jpg" alt="${escapeHtml(item.videoTitle || item.title)} video thumbnail" referrerpolicy="no-referrer">
-                    <span class="video-stage-scrim" aria-hidden="true"></span>
-                    <span class="play-button" aria-hidden="true">▶</span>
-                    <span class="video-duration-label">${escapeHtml(t("watchVideo").toUpperCase())}</span>
-                  </button>
-
-                  <div class="flagship-video-copy">
-                    <span class="spotlight-kicker">${escapeHtml(t("videoShowcaseTag"))}</span>
-                    <h4>${escapeHtml(item.videoTitle || item.title)}</h4>
-                    <p>${escapeHtml(localized(item.videoDescription))}</p>
-
-                    <details class="install-accordion">
-                      <summary>${escapeHtml(t("installSummary"))}</summary>
-                      <ol class="install-steps">${stepsHtml}</ol>
-                      <p class="install-license">${escapeHtml(localized(item.licenseNote))}</p>
-                    </details>
-                  </div>
-                </div>`
-              : `<div class="showcase-tier-video" style="grid-template-columns:1fr;">
-                  <div class="flagship-video-copy">
-                    <details class="install-accordion" open>
-                      <summary>${escapeHtml(t("installSummary"))}</summary>
-                      <ol class="install-steps">${stepsHtml}</ol>
-                      <p class="install-license">${escapeHtml(localized(item.licenseNote))}</p>
-                    </details>
-                  </div>
-                </div>`
-          }
+          <!-- TIER 3: Large Cinematic Official Video Showcase / Install Notes -->
+          ${tier3Html}
         </article>
       `;
     }).join("");
@@ -1024,11 +1410,12 @@ window.SITE_DATA = {
           (i) => i.id === btn.dataset.zoomCover
         );
         if (item) {
+          const ver = !isInstFieldHidden(item, "version") && item.version ? item.version : "";
           openLightbox(
             [
               {
                 src: resolveAssetSrc(item.coverImage),
-                categoryLabel: `${item.title} · ${item.version}`,
+                categoryLabel: [item.title, ver].filter(Boolean).join(" · "),
                 caption: item.coverAlt || item.title
               }
             ],
@@ -1046,11 +1433,12 @@ window.SITE_DATA = {
       const openCoverZoom = () => {
         const item = INSTRUMENTS_CATALOG.find((i) => i.id === id);
         if (item) {
+          const ver = !isInstFieldHidden(item, "version") && item.version ? item.version : "";
           openLightbox(
             [
               {
                 src: resolveAssetSrc(item.coverImage),
-                categoryLabel: `${item.title} · ${item.version}`,
+                categoryLabel: [item.title, ver].filter(Boolean).join(" · "),
                 caption: item.coverAlt || item.title
               }
             ],
@@ -1099,28 +1487,39 @@ window.SITE_DATA = {
   /* ============================================================================
      RENDER: YOUTUBE VIDEOS (BALANCED 2-COLUMN WIDE 3D CARDS)
      ============================================================================ */
+  function getVideoCategoryLabel(catKey) {
+    const found = VIDEO_CATEGORIES.find((c) => c.key === catKey);
+    if (found) return localized(found.label) || formatCategoryKeyLabel(catKey);
+    if (catKey === "development") return t("catDevelopment");
+    if (catKey === "music") return t("catNotation");
+    return formatCategoryKeyLabel(catKey) || t("filterAllVideos");
+  }
+
   function renderVideos() {
     const filterBarEl = document.getElementById("videoFilterBar");
     const gridEl = document.getElementById("videoGrid");
     if (!filterBarEl || !gridEl) return;
 
-    const devCount = VIDEOS_CATALOG.filter(
-      (v) => v.category === "development"
-    ).length;
-    const musicCount = VIDEOS_CATALOG.filter(
-      (v) => v.category === "music"
-    ).length;
-
     const tabs = [
       { key: "all", label: t("filterAllVideos"), count: VIDEOS_CATALOG.length },
-      { key: "development", label: t("filterInstruments"), count: devCount },
-      { key: "music", label: t("filterNotation"), count: musicCount }
+      ...VIDEO_CATEGORIES.map((cat) => ({
+        key: cat.key,
+        label: localized(cat.label) || formatCategoryKeyLabel(cat.key),
+        count: VIDEOS_CATALOG.filter((v) => v.category === cat.key).length
+      }))
     ];
+
+    if (
+      activeVideoFilter !== "all" &&
+      !tabs.some((tab) => tab.key === activeVideoFilter)
+    ) {
+      activeVideoFilter = "all";
+    }
 
     filterBarEl.innerHTML = tabs
       .map(
         (tab) => `
-        <button type="button" role="tab" aria-selected="${activeVideoFilter === tab.key}" class="filter-tab ${activeVideoFilter === tab.key ? "is-active" : ""}" data-video-filter="${tab.key}">
+        <button type="button" role="tab" aria-selected="${activeVideoFilter === tab.key}" class="filter-tab ${activeVideoFilter === tab.key ? "is-active" : ""}" data-video-filter="${escapeHtml(tab.key)}">
           <span>${escapeHtml(tab.label)}</span>
           <span class="filter-count">${tab.count}</span>
         </button>
@@ -1142,10 +1541,7 @@ window.SITE_DATA = {
 
     gridEl.innerHTML = visibleVideos
       .map((video) => {
-        const catLabel =
-          video.category === "development"
-            ? t("catDevelopment")
-            : t("catNotation");
+        const catLabel = getVideoCategoryLabel(video.category);
         const safeId = encodeURIComponent(video.id || "");
         return `
           <article class="video-card-wide" data-video="${escapeHtml(video.id)}" data-category="${escapeHtml(video.category)}" data-tilt-3d data-tilt-max="7">
@@ -1272,6 +1668,25 @@ window.SITE_DATA = {
     const style = document.createElement("style");
     style.id = "gn-dynamic-layout-style";
     style.textContent = [
+      ".showcase-tier-top.no-cover { grid-template-columns: 1fr; }",
+      ".instrument-specs.specs-single { grid-template-columns: 1fr; }",
+      ".instrument-specs.specs-odd .spec-row:last-child { grid-column: 1 / -1; }",
+      ".showcase-action-bridge.bridge-single { grid-template-columns: 1fr; }",
+      ".showcase-action-bridge.bridge-multi-downloads { flex-direction: column; align-items: stretch; gap: 16px; }",
+      ".download-platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; width: 100%; }",
+      ".btn-download-platform { display: flex; align-items: center; gap: 12px; padding: 13px 16px; min-height: 56px; background: linear-gradient(135deg, rgba(226, 196, 140, 0.16) 0%, rgba(18, 30, 48, 0.92) 100%); border: 1px solid rgba(213, 183, 126, 0.48); color: #edf1f6; text-decoration: none; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease; }",
+      ".btn-download-platform:hover { transform: translateY(-2px); background: linear-gradient(135deg, #e2c48c 0%, #c19b58 100%); border-color: rgba(255, 244, 218, 0.55); color: #09111d; box-shadow: 0 14px 34px rgba(213, 183, 126, 0.28); }",
+      ".dl-plat-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: #e2c48c; flex-shrink: 0; transition: color 0.18s ease; }",
+      ".dl-plat-icon svg { width: 19px; height: 19px; display: block; }",
+      ".btn-download-platform:hover .dl-plat-icon { color: #09111d; }",
+      ".dl-plat-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }",
+      ".dl-plat-title { font: 700 13.5px Manrope, sans-serif; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      ".dl-plat-meta { font-size: 11.5px; color: #b7c4d4; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.18s ease; }",
+      ".btn-download-platform:hover .dl-plat-meta { color: rgba(9, 17, 29, 0.78); }",
+      ".dl-plat-arrow { width: 16px; height: 16px; color: #e2c48c; flex-shrink: 0; transition: transform 0.18s ease, color 0.18s ease; }",
+      ".btn-download-platform:hover .dl-plat-arrow { color: #09111d; transform: translateY(2px); }",
+      ".bridge-multi-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; width: 100%; }",
+      ".showcase-tier-video.tier-single { grid-template-columns: 1fr; }",
       ".gallery-grid { align-items: stretch; }",
       ".gallery-item { height: 100%; }",
       ".gallery-item.is-feature { grid-column: span 8; aspect-ratio: 16 / 9; }",
@@ -1458,8 +1873,7 @@ window.SITE_DATA = {
   function loadModalVideo(index) {
     const video = VIDEOS_CATALOG[index];
     if (!video) return;
-    modalCategory.textContent =
-      video.category === "development" ? t("catDevelopment") : t("catNotation");
+    modalCategory.textContent = getVideoCategoryLabel(video.category);
     modalTitle.textContent = video.title;
     const safeId = encodeURIComponent(video.id);
     modalYtLink.href = `https://youtu.be/${safeId}`;
