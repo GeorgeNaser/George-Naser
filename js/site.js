@@ -1,6 +1,6 @@
 /* ============================================================================
    George Naser — Bilingual Portfolio & Modular 3D Showcase System (EN / DE)
-   Generated via Portfolio Studio v2 on 2026-12-19
+   Generated via Portfolio Studio on 2026-12-19
    Replace js/site.js in your GitHub repository (master branch) to publish.
    ============================================================================ */
 
@@ -255,7 +255,7 @@ window.SITE_DATA = {
       "coverFit": "contain-glow",
       "coverScale": 100,
       "coverPosition": "center",
-      "title": "Kontakt 8 & KSP Scripting – Complete Beginner Course",
+      "title": "Kontakt  & KSP Scripting – Complete Beginner Course",
       "description": {
         "en": "A structured 10-episode step-by-step course on building custom virtual instruments in Native Instruments Kontakt 8 with KSP scripting — from sliders, knobs, buttons and VS Code integration to custom PNG wallpapers, sample mapping, round robin and send effects.",
         "de": "Ein strukturierter 10-teiliger Schritt-für-Schritt-Kurs zum Erstellen eigener virtueller Instrumente in Native Instruments Kontakt 8 mit KSP-Scripting — von Slidern, Knobs, Buttons und VS-Code-Anbindung bis zu eigenen PNG-Hintergründen, Sample-Mapping, Round Robin und Send-Effekten."
