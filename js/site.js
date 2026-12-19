@@ -1,6 +1,6 @@
 /* ============================================================================
    George Naser — Bilingual Portfolio & Modular 3D Showcase System (EN / DE)
-   Generated via Portfolio Studio on 2026-12-09
+   Generated via Portfolio Studio v2 on 2026-12-19
    Replace js/site.js in your GitHub repository (master branch) to publish.
    ============================================================================ */
 
@@ -244,6 +244,81 @@ window.SITE_DATA = {
     }
   ],
   "videos": [
+    {
+      "type": "playlist",
+      "id": "PLSYzEJZvHFgk",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLSYzEJZvHFgk",
+      "category": "courses-tutorials",
+      "layout": "featured",
+      "coverVideoId": "hXDD6mOIT6w",
+      "title": "Kontakt 8 & KSP Scripting – Complete Beginner Course",
+      "description": {
+        "en": "A structured 10-episode step-by-step course on building custom virtual instruments in Native Instruments Kontakt 8 with KSP scripting — from sliders, knobs, buttons and VS Code integration to custom PNG wallpapers, sample mapping, round robin and send effects.",
+        "de": "Ein strukturierter 10-teiliger Schritt-für-Schritt-Kurs zum Erstellen eigener virtueller Instrumente in Native Instruments Kontakt 8 mit KSP-Scripting — von Slidern, Knobs, Buttons und VS-Code-Anbindung bis zu eigenen PNG-Hintergründen, Sample-Mapping, Round Robin und Send-Effekten."
+      },
+      "episodes": [
+        {
+          "number": 1,
+          "id": "hXDD6mOIT6w",
+          "title": "Kontakt & KSP Course #1 – Meet Kontakt 8 (Interface, Editors & Resource Container)",
+          "duration": "3:00"
+        },
+        {
+          "number": 2,
+          "id": "g0PaWWX2n7k",
+          "title": "Kontakt & KSP Course #2 – Creating a Slider in KSP (declare ui_slider)",
+          "duration": "1:48"
+        },
+        {
+          "number": 3,
+          "id": "GvZ0tFtTYg4",
+          "title": "Kontakt & KSP Course #3 – Creating a Knob in KSP (declare ui_knob & Display Ratio)",
+          "duration": "2:19"
+        },
+        {
+          "number": 4,
+          "id": "Zd-Nu3qe6M0",
+          "title": "Kontakt & KSP Course #4 – Creating a Button in KSP (declare ui_button)",
+          "duration": "1:50"
+        },
+        {
+          "number": 5,
+          "id": "-UVfRiy43Ok",
+          "title": "Kontakt & KSP Course #5 – External Script Editor (Connect Visual Studio Code to Kontakt)",
+          "duration": "5:51"
+        },
+        {
+          "number": 6,
+          "id": "7J6qKaA0OdM",
+          "title": "Kontakt & KSP Course #6 – Background Color with KSP (Performance View & Hex RGB)",
+          "duration": "4:06"
+        },
+        {
+          "number": 7,
+          "id": "p4n9R-MW_y4",
+          "title": "Kontakt & KSP Course #7 – Custom Background in Kontakt (PNG Wallpaper & UI Size)",
+          "duration": "2:46"
+        },
+        {
+          "number": 8,
+          "id": "9AapJHR6a1U",
+          "title": "Kontakt & KSP Course #8 – Sample Mapping & Velocity Layers (Manual & Auto Mapping)",
+          "duration": "5:52"
+        },
+        {
+          "number": 9,
+          "id": "Ny3k382ljOk",
+          "title": "Kontakt & KSP Course #9 – Round Robin in Kontakt (Cycle Round Robin vs. Cycle Random)",
+          "duration": "2:40"
+        },
+        {
+          "number": 10,
+          "id": "EWbvp_zXpeY",
+          "title": "Kontakt & KSP Course #10 – Send Effects & Bypass Button (Reverb & Delay with KSP)",
+          "duration": "3:55"
+        }
+      ]
+    },
     {
       "id": "iDVgs7kdmW0",
       "category": "development",
@@ -521,6 +596,13 @@ window.SITE_DATA = {
   },
   "videoCategories": [
     {
+      "key": "courses-tutorials",
+      "label": {
+        "en": "Courses & Tutorials",
+        "de": "Kurse & Tutorials"
+      }
+    },
+    {
       "key": "development",
       "label": {
         "en": "Virtual Instruments",
@@ -611,7 +693,16 @@ window.SITE_DATA = {
       filterNotation: "Music & Notation",
       catNotation: "Music & Notation",
       catDevelopment: "Virtual Instruments",
+      catCourses: "Courses & Tutorials",
       watchYoutube: "YouTube ↗",
+      playlistBadge: "Playlist",
+      episodesWord: "Episodes",
+      episodeWord: "Episode",
+      watchPlaylist: "Watch Playlist",
+      youtubePlaylist: "YouTube Playlist ↗",
+      moreEpisodesPrefix: "View all",
+      nowPlaying: "Now Playing",
+      courseEpisodes: "Course Episodes",
 
       projectsEyebrow: "Projects",
       projectsTitle: "Ideas shaped<br><em>into sound</em>",
@@ -699,7 +790,16 @@ window.SITE_DATA = {
       filterNotation: "Musik & Notation",
       catNotation: "Musik & Notation",
       catDevelopment: "Virtuelle Instrumente",
+      catCourses: "Kurse & Tutorials",
       watchYoutube: "YouTube ↗",
+      playlistBadge: "Playlist",
+      episodesWord: "Episoden",
+      episodeWord: "Episode",
+      watchPlaylist: "Playlist ansehen",
+      youtubePlaylist: "YouTube-Playlist ↗",
+      moreEpisodesPrefix: "Alle ansehen:",
+      nowPlaying: "Läuft gerade",
+      courseEpisodes: "Kurs-Episoden",
 
       projectsEyebrow: "Projekte",
       projectsTitle: "Ideen werden<br><em>zu Klang</em>",
@@ -748,15 +848,23 @@ window.SITE_DATA = {
     return base;
   }
 
-  let previewImageOverrides = {};
+  let previewImageOverrides =
+    window.__PREVIEW_IMAGE_OVERRIDES__ &&
+    typeof window.__PREVIEW_IMAGE_OVERRIDES__ === "object"
+      ? window.__PREVIEW_IMAGE_OVERRIDES__
+      : {};
   if (isPreviewMode) {
     try {
       const rawMap = sessionStorage.getItem("gn-studio-preview-images");
       if (rawMap) {
-        previewImageOverrides = JSON.parse(rawMap) || {};
+        previewImageOverrides = Object.assign(
+          {},
+          previewImageOverrides,
+          JSON.parse(rawMap) || {}
+        );
       }
     } catch (_e) {
-      previewImageOverrides = {};
+      // Keep existing overrides
     }
   }
 
@@ -832,6 +940,8 @@ window.SITE_DATA = {
   let activeVideoFilter = "all";
   let activeGalleryFilter = "all";
   let activeModalVideoIndex = 0;
+  let activeModalPlaylist = null;
+  let activeModalEpisodeIndex = 0;
   let activeLightboxItems = [];
   let activeLightboxIndex = 0;
   const orbitState = {};
@@ -1485,17 +1595,53 @@ window.SITE_DATA = {
   }
 
   /* ============================================================================
-     RENDER: YOUTUBE VIDEOS (BALANCED 2-COLUMN WIDE 3D CARDS)
+     RENDER: YOUTUBE VIDEOS & PLAYLISTS (BALANCED 2-COLUMN WIDE 3D CARDS)
      ============================================================================ */
+  function isPlaylistItem(item) {
+    return Boolean(
+      item &&
+        (item.type === "playlist" ||
+          (Array.isArray(item.episodes) && item.episodes.length > 0))
+    );
+  }
+
+  function getPlaylistEpisodes(item) {
+    if (!item || !Array.isArray(item.episodes)) return [];
+    return item.episodes
+      .filter((ep) => ep && String(ep.id || "").trim())
+      .map((ep, idx) => ({
+        number: Number(ep.number) || idx + 1,
+        id: String(ep.id || "").trim(),
+        title: String(ep.title || `${t("episodeWord")} ${idx + 1}`).trim(),
+        duration: String(ep.duration || "").trim()
+      }));
+  }
+
+  function getPlaylistExternalUrl(item) {
+    const raw = String((item && item.playlistUrl) || "").trim();
+    if (raw) return safeUrl(raw, false);
+    const pid = String((item && item.id) || "").trim();
+    if (pid) {
+      return `https://www.youtube.com/playlist?list=${encodeURIComponent(pid)}`;
+    }
+    const eps = getPlaylistEpisodes(item);
+    if (eps.length > 0) {
+      return `https://youtu.be/${encodeURIComponent(eps[0].id)}`;
+    }
+    return safeUrl(META.youtubeChannelUrl || "https://www.youtube.com/@george-naser", false);
+  }
+
   function getVideoCategoryLabel(catKey) {
     const found = VIDEO_CATEGORIES.find((c) => c.key === catKey);
     if (found) return localized(found.label) || formatCategoryKeyLabel(catKey);
+    if (catKey === "courses-tutorials") return t("catCourses");
     if (catKey === "development") return t("catDevelopment");
     if (catKey === "music") return t("catNotation");
     return formatCategoryKeyLabel(catKey) || t("filterAllVideos");
   }
 
   function renderVideos() {
+    ensureDynamicLayoutStyles();
     const filterBarEl = document.getElementById("videoFilterBar");
     const gridEl = document.getElementById("videoGrid");
     if (!filterBarEl || !gridEl) return;
@@ -1539,9 +1685,101 @@ window.SITE_DATA = {
         ? VIDEOS_CATALOG
         : VIDEOS_CATALOG.filter((v) => v.category === activeVideoFilter);
 
+    const playlistIconSvg =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h8"/><polygon points="16,13 21,16 16,19" fill="currentColor" stroke="none"/></svg>';
+
     gridEl.innerHTML = visibleVideos
       .map((video) => {
         const catLabel = getVideoCategoryLabel(video.category);
+
+        if (isPlaylistItem(video)) {
+          const episodes = getPlaylistEpisodes(video);
+          const epCount = episodes.length;
+          const coverId =
+            String(video.coverVideoId || "").trim() ||
+            (episodes[0] ? episodes[0].id : "");
+          const safeCoverId = encodeURIComponent(coverId);
+          const playlistKey = String(video.id || coverId || "");
+          const playlistUrl = getPlaylistExternalUrl(video);
+          const isFeatured =
+            video.layout !== "standard" || visibleVideos.length === 1;
+          const cardClasses = [
+            "video-card-wide",
+            "is-playlist-card",
+            isFeatured ? "is-lead-horizontal" : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const epWord = epCount === 1 ? t("episodeWord") : t("episodesWord");
+          const previewLimit = isFeatured ? 4 : 3;
+          const previewEps = episodes.slice(0, previewLimit);
+          const remainingCount = Math.max(0, epCount - previewEps.length);
+
+          const previewRowsHtml = previewEps
+            .map((ep, epIdx) => {
+              const padNum = String(ep.number || epIdx + 1).padStart(2, "0");
+              return `
+                <button type="button" class="pl-card-ep-row" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="${epIdx}">
+                  <span class="pl-card-ep-num">${escapeHtml(padNum)}</span>
+                  <span class="pl-card-ep-title">${escapeHtml(ep.title)}</span>
+                  ${ep.duration ? `<span class="pl-card-ep-dur">${escapeHtml(ep.duration)}</span>` : ""}
+                </button>
+              `;
+            })
+            .join("");
+
+          const moreRowHtml =
+            remainingCount > 0
+              ? `<button type="button" class="pl-card-more-btn" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="0">
+                  <span>+${remainingCount} ${escapeHtml(epWord)} · ${escapeHtml(t("moreEpisodesPrefix"))} ${epCount}</span>
+                  <span aria-hidden="true">→</span>
+                </button>`
+              : "";
+
+          const thumbImgHtml = coverId
+            ? `<img src="https://i.ytimg.com/vi/${safeCoverId}/maxresdefault.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${safeCoverId}/hqdefault.jpg';}" alt="${escapeHtml(video.title)} playlist cover" loading="lazy" referrerpolicy="no-referrer">`
+            : "";
+
+          return `
+            <article class="${cardClasses}" data-playlist="${escapeHtml(playlistKey)}" data-category="${escapeHtml(video.category)}" data-tilt-3d data-tilt-max="4">
+              <button class="video-thumb is-playlist-thumb" type="button" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="0" aria-label="${escapeHtml(t("watchPlaylist"))} — ${escapeHtml(video.title)}">
+                ${thumbImgHtml}
+                <span class="video-thumb-scrim" aria-hidden="true"></span>
+                <span class="playlist-pill-badge">
+                  ${playlistIconSvg}
+                  <span>${escapeHtml(t("playlistBadge").toUpperCase())} · ${epCount} ${escapeHtml(epWord.toUpperCase())}</span>
+                </span>
+                <span class="playlist-side-overlay" aria-hidden="true">
+                  <span class="pl-side-count">${epCount}</span>
+                  <span class="pl-side-icon">${playlistIconSvg}</span>
+                  <span class="pl-side-label">${escapeHtml(epWord.toUpperCase())}</span>
+                </span>
+                <span class="play-button" aria-hidden="true">▶</span>
+              </button>
+              <div class="video-info is-playlist-info">
+                <span class="video-category">${escapeHtml(catLabel)} · ${escapeHtml(t("playlistBadge"))}</span>
+                <h4>${escapeHtml(video.title)}</h4>
+                <p>${escapeHtml(localized(video.description))}</p>
+                ${
+                  epCount > 0
+                    ? `<div class="playlist-card-preview">
+                        ${previewRowsHtml}
+                        ${moreRowHtml}
+                      </div>`
+                    : ""
+                }
+                <div class="video-card-footer">
+                  <button type="button" class="video-play-text is-playlist-cta" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="0">
+                    <span>▶</span>
+                    <span>${escapeHtml(t("watchPlaylist"))} (${epCount})</span>
+                  </button>
+                  <a href="${escapeHtml(playlistUrl)}" target="_blank" rel="noopener">${escapeHtml(t("youtubePlaylist"))}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
         const safeId = encodeURIComponent(video.id || "");
         return `
           <article class="video-card-wide" data-video="${escapeHtml(video.id)}" data-category="${escapeHtml(video.category)}" data-tilt-3d data-tilt-max="7">
@@ -1700,7 +1938,60 @@ window.SITE_DATA = {
       ".gallery-item.focus-contain { background: radial-gradient(circle at 50% 45%, #1d324b 0%, #0a121f 76%); }",
       ".gallery-item.focus-contain img { object-fit: contain; padding: 14px; }",
       "@media (max-width: 960px) { .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; } }",
-      "@media (max-width: 640px) { .gallery-item, .gallery-item.is-wide, .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; aspect-ratio: 4 / 3; } }"
+      "@media (max-width: 640px) { .gallery-item, .gallery-item.is-wide, .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; aspect-ratio: 4 / 3; } }",
+      /* YouTube Playlist Card Styles */
+      ".video-card-wide.is-playlist-card { border-color: rgba(213, 183, 126, 0.38); position: relative; }",
+      ".video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: 1.18fr 0.92fr; }",
+      ".video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 26px 30px; justify-content: flex-start; }",
+      ".video-card-wide.is-playlist-card .video-info h4 { margin: 8px 0 8px; }",
+      ".video-card-wide.is-playlist-card .video-info p { flex: 0 0 auto; margin: 0 0 14px; font-size: 13.5px; line-height: 1.62; }",
+      ".video-thumb.is-playlist-thumb { background: #050a12; }",
+      ".playlist-pill-badge { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; background: rgba(7, 13, 23, 0.88); border: 1px solid rgba(213, 183, 126, 0.56); color: #e6cb96; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; backdrop-filter: blur(8px); }",
+      ".playlist-pill-badge svg { width: 14px; height: 14px; flex-shrink: 0; }",
+      ".playlist-side-overlay { position: absolute; top: 0; right: 0; bottom: 0; width: 96px; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(180deg, rgba(6, 12, 22, 0.78) 0%, rgba(7, 14, 26, 0.9) 100%); border-left: 1px solid rgba(213, 183, 126, 0.28); backdrop-filter: blur(6px); color: #f0f2f5; pointer-events: none; transition: background 0.2s ease, width 0.2s ease; }",
+      ".video-thumb.is-playlist-thumb:hover .playlist-side-overlay { background: linear-gradient(180deg, rgba(11, 20, 35, 0.88) 0%, rgba(15, 27, 45, 0.94) 100%); }",
+      ".pl-side-count { font: 700 24px/1 Manrope, sans-serif; color: #e6cb96; font-variant-numeric: tabular-nums; }",
+      ".pl-side-icon svg { width: 22px; height: 22px; color: #e6cb96; display: block; }",
+      ".pl-side-label { font-size: 9px; font-weight: 700; letter-spacing: 1.3px; color: #c8d4e3; }",
+      ".playlist-card-preview { display: flex; flex-direction: column; gap: 5px; margin: 0 0 16px; padding: 10px; background: rgba(7, 13, 22, 0.72); border: 1px solid rgba(190, 207, 226, 0.14); flex: 1; }",
+      ".pl-card-ep-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 7px 9px; background: rgba(17, 29, 44, 0.65); border: 1px solid transparent; color: #dce4ee; font-size: 12.5px; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease; }",
+      ".pl-card-ep-row:hover { background: rgba(213, 183, 126, 0.12); border-color: rgba(213, 183, 126, 0.42); color: #ffffff; }",
+      ".pl-card-ep-num { flex-shrink: 0; width: 22px; font-size: 11px; font-weight: 700; color: #d5b77e; font-variant-numeric: tabular-nums; }",
+      ".pl-card-ep-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      ".pl-card-ep-dur { flex-shrink: 0; font-size: 11px; color: #8c9fb4; font-variant-numeric: tabular-nums; }",
+      ".pl-card-more-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 10px; margin-top: 2px; background: rgba(213, 183, 126, 0.08); border: 1px dashed rgba(213, 183, 126, 0.36); color: #e6cb96; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease; }",
+      ".pl-card-more-btn:hover { background: rgba(213, 183, 126, 0.18); border-color: rgba(213, 183, 126, 0.65); }",
+      ".video-play-text.is-playlist-cta { padding: 8px 14px; background: linear-gradient(135deg, rgba(226, 196, 140, 0.2) 0%, rgba(193, 155, 88, 0.12) 100%); border: 1px solid rgba(213, 183, 126, 0.52); color: #f3dfba; }",
+      ".video-play-text.is-playlist-cta:hover { background: linear-gradient(135deg, #e2c48c 0%, #c19b58 100%); color: #09111d; }",
+      /* Split Cinema Playlist Modal */
+      ".modal-stage-body { display: block; }",
+      ".modal-dialog.is-playlist-mode { width: min(1240px, 100%); max-height: 92vh; display: flex; flex-direction: column; }",
+      ".modal-dialog.is-playlist-mode .modal-topbar { flex-shrink: 0; }",
+      ".modal-dialog.is-playlist-mode .modal-stage-body { display: grid; grid-template-columns: minmax(0, 1.65fr) 370px; gap: 14px; align-items: stretch; min-height: 0; flex: 1; }",
+      ".modal-dialog.is-playlist-mode .modal-player { width: 100%; height: 100%; min-height: 0; align-self: center; }",
+      ".modal-playlist-panel { display: flex; flex-direction: column; background: #0b1422; border: 1px solid rgba(213, 183, 126, 0.26); min-height: 0; max-height: min(560px, 68vh); overflow: hidden; }",
+      ".modal-playlist-panel[hidden] { display: none !important; }",
+      ".pl-panel-head { padding: 14px 16px 12px; border-bottom: 1px solid rgba(190, 207, 226, 0.14); background: linear-gradient(180deg, #101c2f 0%, #0b1422 100%); flex-shrink: 0; }",
+      ".pl-panel-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }",
+      ".pl-panel-kicker { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: #d5b77e; }",
+      ".pl-panel-counter { font-size: 11px; font-weight: 700; padding: 2px 8px; background: rgba(213, 183, 126, 0.15); border: 1px solid rgba(213, 183, 126, 0.36); color: #e6cb96; font-variant-numeric: tabular-nums; }",
+      ".pl-panel-title { margin: 0; font: 600 14.5px/1.35 Manrope, sans-serif; color: #f3f6fa; }",
+      ".pl-panel-list { overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(213, 183, 126, 0.35) transparent; }",
+      ".pl-ep-item { display: grid; grid-template-columns: 24px 96px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; text-align: left; padding: 7px 8px; background: rgba(17, 29, 44, 0.55); border: 1px solid transparent; border-left: 3px solid transparent; color: #d4dee9; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }",
+      ".pl-ep-item:hover { background: rgba(27, 46, 70, 0.85); border-color: rgba(213, 183, 126, 0.28); color: #ffffff; }",
+      ".pl-ep-item.is-active { background: linear-gradient(90deg, rgba(213, 183, 126, 0.18) 0%, rgba(21, 36, 55, 0.92) 100%); border-color: rgba(213, 183, 126, 0.48); border-left-color: #e6cb96; color: #ffffff; }",
+      ".pl-ep-index { text-align: center; font-size: 11.5px; font-weight: 700; color: #8c9fb4; font-variant-numeric: tabular-nums; }",
+      ".pl-ep-item.is-active .pl-ep-index { color: #e6cb96; font-size: 12px; }",
+      ".pl-ep-thumb { position: relative; width: 96px; aspect-ratio: 16 / 9; background: #050a12; overflow: hidden; border: 1px solid rgba(190, 207, 226, 0.14); }",
+      ".pl-ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }",
+      ".pl-ep-dur { position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; background: rgba(4, 8, 14, 0.86); color: #f0f2f5; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }",
+      ".pl-ep-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }",
+      ".pl-ep-title { font-size: 12.5px; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+      ".pl-ep-item.is-active .pl-ep-title { font-weight: 600; color: #ffffff; }",
+      ".pl-ep-playing-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #e6cb96; }",
+      "@media (max-width: 1024px) { .video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: 1fr; } .video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 22px 24px 24px; } }",
+      "@media (max-width: 960px) { .modal-dialog.is-playlist-mode { max-height: 94vh; padding: 12px; } .modal-dialog.is-playlist-mode .modal-stage-body { grid-template-columns: 1fr; gap: 10px; } .modal-playlist-panel { max-height: 290px; } .playlist-side-overlay { width: 78px; } }",
+      "@media (max-width: 600px) { .pl-ep-item { grid-template-columns: 20px 80px minmax(0, 1fr); gap: 8px; } .pl-ep-thumb { width: 80px; } .modal-topbar { flex-wrap: wrap; } }"
     ].join("\n");
     document.head.appendChild(style);
   }
@@ -1845,25 +2136,184 @@ window.SITE_DATA = {
   }
 
   /* ============================================================================
-     CINEMA VIDEO MODAL (WITH PREV / NEXT PLAYLIST)
+     CINEMA VIDEO MODAL (SINGLE VIDEOS + SPLIT YOUTUBE PLAYLIST PLAYER)
      ============================================================================ */
   const videoModal = document.getElementById("videoModal");
+  const modalDialog = videoModal ? videoModal.querySelector(".modal-dialog") : null;
   const modalPlayer = document.getElementById("modalPlayer");
   const modalTitle = document.getElementById("modalTitle");
   const modalCategory = document.getElementById("modalCategory");
   const modalYtLink = document.getElementById("modalYtLink");
+  let modalPlaylistPanel = null;
+
+  function ensurePlaylistModalStructure() {
+    if (!modalDialog || !modalPlayer) return;
+    if (!document.getElementById("modalStageBody")) {
+      const stageBody = document.createElement("div");
+      stageBody.id = "modalStageBody";
+      stageBody.className = "modal-stage-body";
+      modalPlayer.parentNode.insertBefore(stageBody, modalPlayer);
+      stageBody.appendChild(modalPlayer);
+
+      const panel = document.createElement("aside");
+      panel.id = "modalPlaylistPanel";
+      panel.className = "modal-playlist-panel";
+      panel.hidden = true;
+      panel.setAttribute("aria-label", "Playlist episodes");
+      stageBody.appendChild(panel);
+      modalPlaylistPanel = panel;
+    } else {
+      modalPlaylistPanel = document.getElementById("modalPlaylistPanel");
+    }
+  }
+
+  function getSingleVideosList() {
+    return VIDEOS_CATALOG.filter((v) => !isPlaylistItem(v));
+  }
+
+  function setModalPlaylistMode(enabled) {
+    ensurePlaylistModalStructure();
+    if (modalDialog) {
+      modalDialog.classList.toggle("is-playlist-mode", Boolean(enabled));
+    }
+    if (modalPlaylistPanel) {
+      modalPlaylistPanel.hidden = !enabled;
+    }
+  }
+
+  function renderModalPlaylistSidebar(playlist, epIndex) {
+    ensurePlaylistModalStructure();
+    if (!modalPlaylistPanel) return;
+    const episodes = getPlaylistEpisodes(playlist);
+    const pad = (n) => String(n).padStart(2, "0");
+
+    modalPlaylistPanel.innerHTML = `
+      <div class="pl-panel-head">
+        <div class="pl-panel-meta-row">
+          <span class="pl-panel-kicker">${escapeHtml(t("courseEpisodes"))}</span>
+          <span class="pl-panel-counter">${pad(epIndex + 1)} / ${pad(episodes.length)}</span>
+        </div>
+        <h4 class="pl-panel-title">${escapeHtml(playlist.title || "")}</h4>
+      </div>
+      <div class="pl-panel-list" id="modalPlaylistList">
+        ${episodes
+          .map((ep, idx) => {
+            const isActive = idx === epIndex;
+            const safeEpId = encodeURIComponent(ep.id);
+            return `
+              <button type="button" class="pl-ep-item ${isActive ? "is-active" : ""}" data-select-ep="${idx}" aria-current="${isActive ? "true" : "false"}">
+                <span class="pl-ep-index">${isActive ? "▶" : escapeHtml(pad(ep.number || idx + 1))}</span>
+                <span class="pl-ep-thumb">
+                  <img src="https://i.ytimg.com/vi/${safeEpId}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  ${ep.duration ? `<span class="pl-ep-dur">${escapeHtml(ep.duration)}</span>` : ""}
+                </span>
+                <span class="pl-ep-copy">
+                  <span class="pl-ep-title">${escapeHtml(ep.title)}</span>
+                  ${isActive ? `<span class="pl-ep-playing-tag">${escapeHtml(t("nowPlaying"))}</span>` : ""}
+                </span>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+
+    modalPlaylistPanel.querySelectorAll("[data-select-ep]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextIdx = Number(btn.dataset.selectEp);
+        if (!Number.isNaN(nextIdx) && activeModalPlaylist) {
+          loadModalPlaylistEpisode(activeModalPlaylist, nextIdx);
+        }
+      });
+    });
+
+    const activeRow = modalPlaylistPanel.querySelector(".pl-ep-item.is-active");
+    if (activeRow && typeof activeRow.scrollIntoView === "function") {
+      activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function loadModalPlaylistEpisode(playlist, epIndex) {
+    const episodes = getPlaylistEpisodes(playlist);
+    if (episodes.length === 0) return;
+    const safeIdx =
+      ((epIndex % episodes.length) + episodes.length) % episodes.length;
+    activeModalPlaylist = playlist;
+    activeModalEpisodeIndex = safeIdx;
+    const ep = episodes[safeIdx];
+    const pad = (n) => String(n).padStart(2, "0");
+
+    setModalPlaylistMode(true);
+    modalCategory.textContent = `${getVideoCategoryLabel(playlist.category)} · ${t("playlistBadge")} ${pad(safeIdx + 1)} / ${pad(episodes.length)}`;
+    modalTitle.textContent = ep.title;
+
+    const safeEpId = encodeURIComponent(ep.id);
+    const playlistId = String(playlist.id || "").trim();
+    const listParam =
+      playlistId && /^PL|^UU|^OL|^RD|^LL/i.test(playlistId)
+        ? `&list=${encodeURIComponent(playlistId)}`
+        : "";
+    modalYtLink.href = listParam
+      ? `https://www.youtube.com/watch?v=${safeEpId}${listParam}`
+      : `https://youtu.be/${safeEpId}`;
+    modalPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${safeEpId}?autoplay=1&rel=0${listParam}" title="${escapeHtml(ep.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+
+    renderModalPlaylistSidebar(playlist, safeIdx);
+  }
+
+  function openPlaylistById(playlistKey, epIndex = 0) {
+    ensureDynamicLayoutStyles();
+    const playlist = VIDEOS_CATALOG.find(
+      (v) =>
+        isPlaylistItem(v) &&
+        (String(v.id || "") === String(playlistKey || "") ||
+          String(v.coverVideoId || "") === String(playlistKey || ""))
+    );
+    if (!playlist) return;
+    loadModalPlaylistEpisode(playlist, Number(epIndex) || 0);
+    videoModal.classList.add("open");
+    videoModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
 
   function openVideoById(videoId) {
-    const index = VIDEOS_CATALOG.findIndex((v) => v.id === videoId);
-    if (index >= 0) {
-      activeModalVideoIndex = index;
+    ensureDynamicLayoutStyles();
+    // Check if videoId matches a playlist ID directly
+    const directPlaylist = VIDEOS_CATALOG.find(
+      (v) => isPlaylistItem(v) && v.id === videoId
+    );
+    if (directPlaylist) {
+      openPlaylistById(directPlaylist.id, 0);
+      return;
+    }
+
+    const singles = getSingleVideosList();
+    const singleIdx = singles.findIndex((v) => v.id === videoId);
+    if (singleIdx >= 0) {
+      activeModalPlaylist = null;
+      setModalPlaylistMode(false);
+      activeModalVideoIndex = singleIdx;
       loadModalVideo(activeModalVideoIndex);
-    } else if (videoId) {
-      // Allow playing an instrument video even if not yet listed in VIDEOS_CATALOG
-      modalCategory.textContent = t("catDevelopment");
-      modalTitle.textContent = "Video Showcase";
-      modalYtLink.href = `https://youtu.be/${encodeURIComponent(videoId)}`;
-      modalPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0" title="Video Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    } else {
+      // Check if videoId is an episode inside one of the playlists
+      for (const item of VIDEOS_CATALOG) {
+        if (!isPlaylistItem(item)) continue;
+        const eps = getPlaylistEpisodes(item);
+        const foundEpIdx = eps.findIndex((ep) => ep.id === videoId);
+        if (foundEpIdx >= 0) {
+          openPlaylistById(item.id || item.coverVideoId, foundEpIdx);
+          return;
+        }
+      }
+      if (videoId) {
+        // Allow playing an instrument video even if not yet listed in VIDEOS_CATALOG
+        activeModalPlaylist = null;
+        setModalPlaylistMode(false);
+        modalCategory.textContent = t("catDevelopment");
+        modalTitle.textContent = "Video Showcase";
+        modalYtLink.href = `https://youtu.be/${encodeURIComponent(videoId)}`;
+        modalPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0" title="Video Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      }
     }
     videoModal.classList.add("open");
     videoModal.setAttribute("aria-hidden", "false");
@@ -1871,8 +2321,11 @@ window.SITE_DATA = {
   }
 
   function loadModalVideo(index) {
-    const video = VIDEOS_CATALOG[index];
+    const singles = getSingleVideosList();
+    const video = singles[index];
     if (!video) return;
+    activeModalPlaylist = null;
+    setModalPlaylistMode(false);
     modalCategory.textContent = getVideoCategoryLabel(video.category);
     modalTitle.textContent = video.title;
     const safeId = encodeURIComponent(video.id);
@@ -1884,6 +2337,8 @@ window.SITE_DATA = {
     videoModal.classList.remove("open");
     videoModal.setAttribute("aria-hidden", "true");
     modalPlayer.innerHTML = "";
+    activeModalPlaylist = null;
+    setModalPlaylistMode(false);
     document.body.style.overflow = "";
   }
 
@@ -1892,21 +2347,39 @@ window.SITE_DATA = {
     .querySelector("[data-close-modal]")
     .addEventListener("click", closeVideo);
   document.getElementById("modalPrev").addEventListener("click", () => {
-    if (VIDEOS_CATALOG.length === 0) return;
+    if (activeModalPlaylist) {
+      loadModalPlaylistEpisode(activeModalPlaylist, activeModalEpisodeIndex - 1);
+      return;
+    }
+    const singles = getSingleVideosList();
+    if (singles.length === 0) return;
     activeModalVideoIndex =
-      (activeModalVideoIndex - 1 + VIDEOS_CATALOG.length) %
-      VIDEOS_CATALOG.length;
+      (activeModalVideoIndex - 1 + singles.length) % singles.length;
     loadModalVideo(activeModalVideoIndex);
   });
   document.getElementById("modalNext").addEventListener("click", () => {
-    if (VIDEOS_CATALOG.length === 0) return;
-    activeModalVideoIndex = (activeModalVideoIndex + 1) % VIDEOS_CATALOG.length;
+    if (activeModalPlaylist) {
+      loadModalPlaylistEpisode(activeModalPlaylist, activeModalEpisodeIndex + 1);
+      return;
+    }
+    const singles = getSingleVideosList();
+    if (singles.length === 0) return;
+    activeModalVideoIndex = (activeModalVideoIndex + 1) % singles.length;
     loadModalVideo(activeModalVideoIndex);
   });
 
   document.addEventListener("click", (e) => {
     const target = e.target;
     if (!(target instanceof Element)) return;
+    const plTrigger = target.closest("[data-open-playlist]");
+    if (plTrigger && plTrigger instanceof HTMLElement) {
+      e.preventDefault();
+      openPlaylistById(
+        plTrigger.dataset.openPlaylist,
+        Number(plTrigger.dataset.epIndex || 0)
+      );
+      return;
+    }
     const trigger = target.closest("[data-open-video]");
     if (trigger && trigger instanceof HTMLElement) {
       e.preventDefault();
@@ -2116,4 +2589,5 @@ window.SITE_DATA = {
   setLanguage(savedLang);
   initSubtle3DTilt(document);
 })();
+
 
