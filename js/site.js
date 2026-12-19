@@ -251,6 +251,10 @@ window.SITE_DATA = {
       "category": "courses-tutorials",
       "layout": "featured",
       "coverVideoId": "hXDD6mOIT6w",
+      "coverCustomImage": "",
+      "coverFit": "contain-glow",
+      "coverScale": 100,
+      "coverPosition": "center",
       "title": "Kontakt 8 & KSP Scripting – Complete Beginner Course",
       "description": {
         "en": "A structured 10-episode step-by-step course on building custom virtual instruments in Native Instruments Kontakt 8 with KSP scripting — from sliders, knobs, buttons and VS Code integration to custom PNG wallpapers, sample mapping, round robin and send effects.",
@@ -1736,25 +1740,65 @@ window.SITE_DATA = {
                 </button>`
               : "";
 
-          const thumbImgHtml = coverId
-            ? `<img src="https://i.ytimg.com/vi/${safeCoverId}/maxresdefault.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${safeCoverId}/hqdefault.jpg';}" alt="${escapeHtml(video.title)} playlist cover" loading="lazy" referrerpolicy="no-referrer">`
+          const coverCustom = String(video.coverCustomImage || "").trim();
+          const coverFitRaw = String(video.coverFit || "contain-glow").trim();
+          const coverFit = ["contain-glow", "contain-dark", "cover"].includes(coverFitRaw)
+            ? coverFitRaw
+            : "contain-glow";
+          const rawScale = Number(video.coverScale);
+          const coverScale =
+            !Number.isNaN(rawScale) && rawScale >= 50 && rawScale <= 180
+              ? rawScale
+              : 100;
+          const scaleFactor = (coverScale / 100).toFixed(3);
+          const posKey = String(video.coverPosition || "center").trim().toLowerCase();
+          const posMap = {
+            center: "center center",
+            left: "left center",
+            right: "right center",
+            top: "center top",
+            bottom: "center bottom"
+          };
+          const posCss = posMap[posKey] || "center center";
+
+          const coverImgUrl = coverCustom
+            ? resolveAssetSrc(coverCustom)
+            : coverId
+              ? `https://i.ytimg.com/vi/${safeCoverId}/maxresdefault.jpg`
+              : "";
+          const fallbackImgAttr =
+            !coverCustom && coverId
+              ? ` onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${safeCoverId}/hqdefault.jpg';}"`
+              : "";
+          const ambientBgStyle =
+            coverFit === "contain-glow" && coverImgUrl
+              ? ` style="background-image:url('${escapeHtml(coverImgUrl.replace(/'/g, "%27"))}');"`
+              : "";
+
+          const thumbImgHtml = coverImgUrl
+            ? `<img src="${escapeHtml(coverImgUrl)}"${fallbackImgAttr} style="--pl-scale:${scaleFactor};--pl-pos:${posCss};" alt="${escapeHtml(video.title)} playlist cover" loading="lazy" referrerpolicy="no-referrer">`
             : "";
 
           return `
             <article class="${cardClasses}" data-playlist="${escapeHtml(playlistKey)}" data-category="${escapeHtml(video.category)}" data-tilt-3d data-tilt-max="4">
-              <button class="video-thumb is-playlist-thumb" type="button" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="0" aria-label="${escapeHtml(t("watchPlaylist"))} — ${escapeHtml(video.title)}">
-                ${thumbImgHtml}
-                <span class="video-thumb-scrim" aria-hidden="true"></span>
-                <span class="playlist-pill-badge">
-                  ${playlistIconSvg}
-                  <span>${escapeHtml(t("playlistBadge").toUpperCase())} · ${epCount} ${escapeHtml(epWord.toUpperCase())}</span>
+              <button class="video-thumb is-playlist-thumb is-fit-${escapeHtml(coverFit)}" type="button" data-open-playlist="${escapeHtml(playlistKey)}" data-ep-index="0" aria-label="${escapeHtml(t("watchPlaylist"))} — ${escapeHtml(video.title)}">
+                <span class="pl-stage-wrap">
+                  ${coverFit === "contain-glow" ? `<span class="pl-thumb-ambient"${ambientBgStyle} aria-hidden="true"></span>` : ""}
+                  <span class="pl-thumb-frame">
+                    ${thumbImgHtml}
+                  </span>
+                  <span class="video-thumb-scrim" aria-hidden="true"></span>
+                  <span class="playlist-pill-badge">
+                    ${playlistIconSvg}
+                    <span>${escapeHtml(t("playlistBadge").toUpperCase())} · ${epCount} ${escapeHtml(epWord.toUpperCase())}</span>
+                  </span>
+                  <span class="play-button" aria-hidden="true">▶</span>
                 </span>
                 <span class="playlist-side-overlay" aria-hidden="true">
                   <span class="pl-side-count">${epCount}</span>
                   <span class="pl-side-icon">${playlistIconSvg}</span>
                   <span class="pl-side-label">${escapeHtml(epWord.toUpperCase())}</span>
                 </span>
-                <span class="play-button" aria-hidden="true">▶</span>
               </button>
               <div class="video-info is-playlist-info">
                 <span class="video-category">${escapeHtml(catLabel)} · ${escapeHtml(t("playlistBadge"))}</span>
@@ -1940,20 +1984,34 @@ window.SITE_DATA = {
       "@media (max-width: 960px) { .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; } }",
       "@media (max-width: 640px) { .gallery-item, .gallery-item.is-wide, .gallery-item.is-feature, .gallery-item.is-full { grid-column: span 12; aspect-ratio: 4 / 3; } }",
       /* YouTube Playlist Card Styles */
-      ".video-card-wide.is-playlist-card { border-color: rgba(213, 183, 126, 0.38); position: relative; }",
-      ".video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: 1.18fr 0.92fr; }",
-      ".video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 26px 30px; justify-content: flex-start; }",
+      ".video-card-wide.is-playlist-card { border-color: rgba(213, 183, 126, 0.38); position: relative; min-width: 0; max-width: 100%; }",
+      ".video-card-wide.is-playlist-card > * { min-width: 0; max-width: 100%; }",
+      ".video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.86fr); }",
+      ".video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 22px 26px; justify-content: flex-start; min-width: 0; }",
       ".video-card-wide.is-playlist-card .video-info h4 { margin: 8px 0 8px; }",
-      ".video-card-wide.is-playlist-card .video-info p { flex: 0 0 auto; margin: 0 0 14px; font-size: 13.5px; line-height: 1.62; }",
-      ".video-thumb.is-playlist-thumb { background: #050a12; }",
-      ".playlist-pill-badge { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; background: rgba(7, 13, 23, 0.88); border: 1px solid rgba(213, 183, 126, 0.56); color: #e6cb96; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; backdrop-filter: blur(8px); }",
-      ".playlist-pill-badge svg { width: 14px; height: 14px; flex-shrink: 0; }",
-      ".playlist-side-overlay { position: absolute; top: 0; right: 0; bottom: 0; width: 96px; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(180deg, rgba(6, 12, 22, 0.78) 0%, rgba(7, 14, 26, 0.9) 100%); border-left: 1px solid rgba(213, 183, 126, 0.28); backdrop-filter: blur(6px); color: #f0f2f5; pointer-events: none; transition: background 0.2s ease, width 0.2s ease; }",
-      ".video-thumb.is-playlist-thumb:hover .playlist-side-overlay { background: linear-gradient(180deg, rgba(11, 20, 35, 0.88) 0%, rgba(15, 27, 45, 0.94) 100%); }",
+      ".video-card-wide.is-playlist-card .video-info p { flex: 0 0 auto; margin: 0 0 12px; font-size: 13.5px; line-height: 1.58; }",
+      ".video-thumb.is-playlist-thumb { display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: stretch; background: #060d18; aspect-ratio: 16 / 9; min-width: 0; }",
+      ".video-card-wide.is-playlist-card.is-lead-horizontal .video-thumb.is-playlist-thumb { aspect-ratio: auto; min-height: 390px; height: 100%; }",
+      ".pl-stage-wrap { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #172b45 0%, #07101d 84%); min-width: 0; min-height: 0; }",
+      ".pl-thumb-ambient { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(28px) saturate(1.5) brightness(0.62); transform: scale(1.16); pointer-events: none; z-index: 0; }",
+      ".is-fit-contain-glow .pl-stage-wrap::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(213, 183, 126, 0.08) 0%, rgba(7, 15, 28, 0.25) 55%, rgba(5, 10, 19, 0.68) 100%); pointer-events: none; z-index: 1; }",
+      ".pl-thumb-frame { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 46px 14px 16px; overflow: hidden; }",
+      ".video-card-wide.is-playlist-card:not(.is-lead-horizontal) .pl-thumb-frame { padding: 12px; }",
+      ".video-thumb.is-playlist-thumb .pl-thumb-frame img { width: 100%; height: auto; max-height: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: var(--pl-pos, center center); transform: scale(var(--pl-scale, 1)); transform-origin: var(--pl-pos, center center); border: 1px solid rgba(213, 183, 126, 0.36); box-shadow: 0 20px 54px rgba(0, 0, 0, 0.68), 0 0 38px rgba(72, 184, 214, 0.16); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }",
+      ".video-thumb.is-playlist-thumb.is-fit-cover .pl-thumb-frame { padding: 0; }",
+      ".video-thumb.is-playlist-thumb.is-fit-cover .pl-thumb-frame img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border: 0; box-shadow: none; }",
+      ".video-card-wide.is-playlist-card:hover .video-thumb.is-playlist-thumb .pl-thumb-frame img { transform: scale(calc(var(--pl-scale, 1) * 1.028)); opacity: 0.96; }",
+      ".video-thumb.is-playlist-thumb .video-thumb-scrim { z-index: 3; background: linear-gradient(180deg, rgba(5, 9, 16, 0.16) 0%, transparent 20%, transparent 80%, rgba(5, 9, 16, 0.34) 100%); }",
+      ".video-thumb.is-playlist-thumb .play-button { z-index: 4; width: 58px; height: 58px; background: rgba(9, 14, 24, 0.72); opacity: 0.9; }",
+      ".video-thumb.is-playlist-thumb:hover .play-button { opacity: 1; }",
+      ".playlist-pill-badge { position: absolute; top: 12px; left: 14px; z-index: 4; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; background: rgba(7, 13, 23, 0.88); border: 1px solid rgba(213, 183, 126, 0.56); color: #e6cb96; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; backdrop-filter: blur(8px); }",
+      ".playlist-pill-badge svg { width: 13px; height: 13px; flex-shrink: 0; }",
+      ".playlist-side-overlay { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(180deg, #0a1424 0%, #060d18 100%); border-left: 1px solid rgba(213, 183, 126, 0.28); border-right: 1px solid rgba(190, 207, 226, 0.1); color: #f0f2f5; pointer-events: none; transition: background 0.2s ease; }",
+      ".video-thumb.is-playlist-thumb:hover .playlist-side-overlay { background: linear-gradient(180deg, #101e34 0%, #091322 100%); }",
       ".pl-side-count { font: 700 24px/1 Manrope, sans-serif; color: #e6cb96; font-variant-numeric: tabular-nums; }",
       ".pl-side-icon svg { width: 22px; height: 22px; color: #e6cb96; display: block; }",
       ".pl-side-label { font-size: 9px; font-weight: 700; letter-spacing: 1.3px; color: #c8d4e3; }",
-      ".playlist-card-preview { display: flex; flex-direction: column; gap: 5px; margin: 0 0 16px; padding: 10px; background: rgba(7, 13, 22, 0.72); border: 1px solid rgba(190, 207, 226, 0.14); flex: 1; }",
+      ".playlist-card-preview { display: flex; flex-direction: column; gap: 5px; margin: 0 0 14px; padding: 9px; background: rgba(7, 13, 22, 0.72); border: 1px solid rgba(190, 207, 226, 0.14); flex: 1; min-width: 0; max-width: 100%; }",
       ".pl-card-ep-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 7px 9px; background: rgba(17, 29, 44, 0.65); border: 1px solid transparent; color: #dce4ee; font-size: 12.5px; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease; }",
       ".pl-card-ep-row:hover { background: rgba(213, 183, 126, 0.12); border-color: rgba(213, 183, 126, 0.42); color: #ffffff; }",
       ".pl-card-ep-num { flex-shrink: 0; width: 22px; font-size: 11px; font-weight: 700; color: #d5b77e; font-variant-numeric: tabular-nums; }",
@@ -1989,8 +2047,8 @@ window.SITE_DATA = {
       ".pl-ep-title { font-size: 12.5px; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       ".pl-ep-item.is-active .pl-ep-title { font-weight: 600; color: #ffffff; }",
       ".pl-ep-playing-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #e6cb96; }",
-      "@media (max-width: 1024px) { .video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: 1fr; } .video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 22px 24px 24px; } }",
-      "@media (max-width: 960px) { .modal-dialog.is-playlist-mode { max-height: 94vh; padding: 12px; } .modal-dialog.is-playlist-mode .modal-stage-body { grid-template-columns: 1fr; gap: 10px; } .modal-playlist-panel { max-height: 290px; } .playlist-side-overlay { width: 78px; } }",
+      "@media (max-width: 1024px) { .video-card-wide.is-playlist-card.is-lead-horizontal { grid-template-columns: minmax(0, 1fr); } .video-card-wide.is-playlist-card.is-lead-horizontal .video-thumb.is-playlist-thumb { aspect-ratio: 16 / 9; min-height: 210px; height: auto; } .video-card-wide.is-playlist-card.is-lead-horizontal .pl-thumb-frame { padding: 40px 10px 10px; } .video-card-wide.is-playlist-card.is-lead-horizontal .video-info { padding: 18px 18px 20px; } }",
+      "@media (max-width: 960px) { .modal-dialog.is-playlist-mode { max-height: 94vh; padding: 12px; } .modal-dialog.is-playlist-mode .modal-stage-body { grid-template-columns: 1fr; gap: 10px; } .modal-playlist-panel { max-height: 290px; } .video-thumb.is-playlist-thumb { grid-template-columns: minmax(0, 1fr) 60px; } }",
       "@media (max-width: 600px) { .pl-ep-item { grid-template-columns: 20px 80px minmax(0, 1fr); gap: 8px; } .pl-ep-thumb { width: 80px; } .modal-topbar { flex-wrap: wrap; } }"
     ].join("\n");
     document.head.appendChild(style);
